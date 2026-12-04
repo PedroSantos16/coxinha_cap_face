@@ -488,6 +488,18 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .sab[data-sabor]:hover .fp,.sab[data-sabor]:focus-visible .fp{opacity:1;transform:none}
 @media (hover:none){.sab[data-sabor] .fp{opacity:1;transform:none}}
 .sab[data-sabor]:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+
+/* ajustes de layout feitos no editor (Pedro, 04/12): valem em tela larga; no celular o layout segue o original */
+.logo-mini{translate:0 -4px}
+@media (min-width:900px){
+body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2){translate:-100px -1px}
+body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2) > picture:nth-child(1){translate:-90px -2px}
+body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2) > picture:nth-child(1) > img:nth-child(2){translate:-4px 8px}
+body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2){translate:0 -23px}
+body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > img:nth-child(1){translate:2px -16px}
+body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-child(3){translate:89px 27px}
+body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1){translate:-79px -41px}
+}
 </style>
 </head>
 <body>
