@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://coxinhadahora.com.br/sitemap.xml
