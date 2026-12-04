@@ -282,11 +282,13 @@ main>section.abertura{gap:20px}
 .btn-amarelo:hover{filter:brightness(1.07)}.btn-contorno:hover{background:rgba(255,241,219,.08)}
 .btn-amarelo:focus-visible,.btn-contorno:focus-visible,.ab-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ab-foto{position:relative;overflow:hidden;justify-self:end;width:min(100%,340px);border:3px solid var(--amarelo);border-radius:26px;transform:rotate(1.2deg);box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.ab-foto picture{display:block}
-.ab-foto img{display:block;position:static;inset:auto;width:100%;height:auto;aspect-ratio:3/4;max-height:min(46vh,430px);object-fit:cover;object-position:50% 45%}
+.ab-slides{position:relative;width:100%;aspect-ratio:3/4;max-height:min(46vh,430px);background:#2a170c;overflow:hidden}
+.ab-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.ab-slides img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.ab-slides img{transition:none}}
 .ab-foto span{position:absolute;background:rgba(28,16,10,.88);color:#fff;font-weight:700;border-radius:999px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:7px 12px;bottom:10px}
 .ab-canais h2{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--amarelo);letter-spacing:.01em}
-.ab-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ab-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px;border-radius:18px;border:1px solid var(--borda);background:var(--card);color:#fff;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
 .ab-card:hover{border-color:var(--amarelo);transform:translateY(-2px)}
 .ab-card i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--amarelo);margin-bottom:4px}
@@ -300,9 +302,9 @@ main>section.abertura{gap:20px}
   .ab-cards{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){.ab-cards{grid-template-columns:1fr}.ab-btns{width:100%}.btn-amarelo,.btn-contorno{flex:1 1 100%;justify-content:center}}
-@media (min-width:900px) and (max-height:820px){.abertura h1{font-size:clamp(32px,3.6vw,46px)}.ab-lead{font-size:14.5px}.ab-card small{font-size:12.5px}.ab-card{padding:12px 14px}.ab-card i{width:32px;height:32px}.ab-txt{gap:10px}.ab-foto img{max-height:min(42vh,340px)}}
-@media (min-width:900px) and (max-height:700px){.ab-lead{display:none}.abertura h1{font-size:34px}.ab-card small{display:none}.ab-foto img{max-height:min(38vh,260px)}}
-@media (max-width:899.98px){.ab-foto{width:100%;max-width:520px}.ab-foto img{aspect-ratio:16/9;max-height:none}.ab-eyebrow{font-size:11px}}
+@media (min-width:900px) and (max-height:820px){.abertura h1{font-size:clamp(32px,3.6vw,46px)}.ab-lead{font-size:14.5px}.ab-card small{font-size:12.5px}.ab-card{padding:12px 14px}.ab-card i{width:32px;height:32px}.ab-txt{gap:10px}.ab-slides{max-height:min(42vh,340px)}}
+@media (min-width:900px) and (max-height:700px){.ab-lead{display:none}.abertura h1{font-size:34px}.ab-card small{display:none}.ab-slides{max-height:min(38vh,260px)}}
+@media (max-width:899.98px){.ab-foto{width:100%;max-width:520px}.ab-slides{aspect-ratio:16/9;max-height:none}.ab-eyebrow{font-size:11px}}
 
 /* logo menor; no celular (sem menu) fica centralizado */
 .topo-in>a:first-child{display:flex;align-items:center;line-height:0}
@@ -330,7 +332,9 @@ main>section.abertura{min-height:calc(100dvh - 80px)!important}
 .cx{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .kicker{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .sabores .kicker{color:var(--vermelho)}
-.faixa h2{margin:0 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-align:left;text-wrap:balance}
+.faixa h2{margin:0 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-align:left;text-wrap:wrap;max-width:none}
+.faixa .fx>div{max-width:none;flex:1 1 auto}
+@media (min-width:700px){.faixa h2{white-space:nowrap}}
 .faixa p.sub{margin:0;max-width:520px;font-size:15px;line-height:1.5;color:#3a2410}
 .sabores h2{margin:0 0 6px;font-size:clamp(28px,4.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-align:left;color:var(--tinta);text-wrap:balance}
 .sabores .sub{margin:0 0 28px;font-size:15px;color:#5a4330}
@@ -372,19 +376,22 @@ main>section.benef{padding-block:56px 40px}
 /* ===== última parte: qualidade, WhatsApp, lojas, avaliações, rodapé ===== */
 .qual{background:var(--creme);color:var(--tinta);padding-block:64px 72px;margin-top:-10px}
 .qgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
-.qbox{background:#fff;border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.qbox{background:#ead3ae;border:1px solid rgba(30,14,8,.10);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
 .qbox h2{margin:0;font-size:26px;line-height:1.12;font-weight:800;text-align:left;color:var(--tinta);letter-spacing:-.01em}
 .qbox p{margin:0;font-size:13.5px;line-height:1.5;color:#5a4330}
-.qbox ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:13.5px;font-weight:600}
-.qbox li{display:flex;gap:9px;align-items:center}
-.qbox li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--vermelho)}
-.qbox .logo-q{margin-top:auto;height:56px;width:auto;align-self:flex-start}
-.qfoto{position:relative;border-radius:20px;overflow:hidden;background:var(--fundo);color:#fff;display:flex;flex-direction:column;min-height:360px}
-.qfoto img{width:100%;height:50%;min-height:170px;object-fit:cover;flex:none}
-.qfoto div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}
-.qfoto h3{margin:0;font-size:21px;line-height:1.15;font-weight:800}
-.qfoto p{margin:0;font-size:13px;color:var(--suave);line-height:1.45}
-.qfoto .kicker{color:var(--amarelo)}
+.qbox ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;font-weight:600}
+.qbox li{display:flex;gap:10px;align-items:center;line-height:1.3}
+.qbox li svg{flex:none;width:22px;height:22px;fill:var(--vermelho);stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qbox li svg circle{stroke:none}
+.qbox .logo-q{margin-top:auto;padding-top:22px;height:auto;width:170px;align-self:flex-start}
+.qcard{border-radius:20px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.qcard.porcoes{background:#1e0e08}
+.qcard.combos{background:#6a3b24}
+.qcard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;flex:none;display:block}
+.qcard>div{padding:24px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.qcard h2{margin:0;font-size:24px;line-height:1.12;font-weight:800;text-align:left;letter-spacing:-.01em}
+.qcard p{margin:0;font-size:14px;line-height:1.5;color:#f1dfc8}
+.qcard .kicker{color:var(--amarelo)}
 .zap{background:var(--amarelo);color:var(--tinta);clip-path:polygon(0.0% 10.0px,1.67% 5.0px,3.33% 10.0px,5.0% 10.0px,6.67% 5.0px,8.33% 5.0px,10.0% 3.5px,11.67% 3.5px,13.33% 5.0px,15.0% 10.0px,16.67% 5.0px,18.33% 3.5px,20.0% 0.0px,21.67% 10.0px,23.33% 7.0px,25.0% 3.5px,26.67% 0.0px,28.33% 5.0px,30.0% 0.0px,31.67% 5.0px,33.33% 10.0px,35.0% 10.0px,36.67% 5.0px,38.33% 3.5px,40.0% 5.0px,41.67% 0.0px,43.33% 5.0px,45.0% 0.0px,46.67% 0.0px,48.33% 0.0px,50.0% 3.5px,51.67% 3.5px,53.33% 5.0px,55.0% 0.0px,56.67% 10.0px,58.33% 7.0px,60.0% 10.0px,61.67% 5.0px,63.33% 3.5px,65.0% 5.0px,66.67% 3.5px,68.33% 7.0px,70.0% 10.0px,71.67% 0.0px,73.33% 0.0px,75.0% 10.0px,76.67% 7.0px,78.33% 10.0px,80.0% 5.0px,81.67% 0.0px,83.33% 7.0px,85.0% 7.0px,86.67% 3.5px,88.33% 5.0px,90.0% 7.0px,91.67% 0.0px,93.33% 0.0px,95.0% 5.0px,96.67% 0.0px,98.33% 10.0px,100.0% 0.0px,100% 100%,0 100%);padding:58px 0 44px;margin-top:-10px;position:relative;z-index:2}
 .zap .cx{display:flex;align-items:center;gap:28px}
 .zap img{height:74px;width:auto;flex:none}
@@ -448,7 +455,7 @@ main>section.benef{padding-block:56px 40px}
 .rodape2 .contatos a:hover{text-decoration:underline}
 .rodape2 .legal{margin-top:28px;padding-top:16px;border-top:1px solid var(--borda);font-size:11.5px;color:#9c8a76;max-width:none}
 @media (max-width:899.98px){.qgrid,.lgrid{grid-template-columns:repeat(2,1fr)}.zap .cx{flex-wrap:wrap}.zap .acoes{margin-left:0;flex-direction:row;flex-wrap:wrap}}
-@media (max-width:640px){.qgrid,.lgrid{grid-template-columns:1fr}.zap img{height:56px}.zap .acoes{width:100%;flex-direction:column}.qfoto{min-height:0}}
+@media (max-width:640px){.qgrid,.lgrid{grid-template-columns:1fr}.zap img{height:56px}.zap .acoes{width:100%;flex-direction:column}}
 main>section.qual,main>section.zap,main>section.lojas2,main>section.avs{min-height:0!important;height:auto;padding-inline:0;overflow:visible;display:block}
 main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44px}main>section.lojas2{padding-block:64px 56px}main>section.avs{padding-block:60px 72px}
 .qual{clip-path:polygon(0.0% 10.0px,1.67% 5.0px,3.33% 10.0px,5.0% 10.0px,6.67% 5.0px,8.33% 5.0px,10.0% 3.5px,11.67% 3.5px,13.33% 5.0px,15.0% 10.0px,16.67% 5.0px,18.33% 3.5px,20.0% 0.0px,21.67% 10.0px,23.33% 7.0px,25.0% 3.5px,26.67% 0.0px,28.33% 5.0px,30.0% 0.0px,31.67% 5.0px,33.33% 10.0px,35.0% 10.0px,36.67% 5.0px,38.33% 3.5px,40.0% 5.0px,41.67% 0.0px,43.33% 5.0px,45.0% 0.0px,46.67% 0.0px,48.33% 0.0px,50.0% 3.5px,51.67% 3.5px,53.33% 5.0px,55.0% 0.0px,56.67% 10.0px,58.33% 7.0px,60.0% 10.0px,61.67% 5.0px,63.33% 3.5px,65.0% 5.0px,66.67% 3.5px,68.33% 7.0px,70.0% 10.0px,71.67% 0.0px,73.33% 0.0px,75.0% 10.0px,76.67% 7.0px,78.33% 10.0px,80.0% 5.0px,81.67% 0.0px,83.33% 7.0px,85.0% 7.0px,86.67% 3.5px,88.33% 5.0px,90.0% 7.0px,91.67% 0.0px,93.33% 0.0px,95.0% 5.0px,96.67% 0.0px,98.33% 10.0px,100.0% 0.0px,100% 100%,0 100%);padding-top:70px!important}
@@ -462,9 +469,9 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .hcard .hl b{color:var(--amarelo)}
 .hcard p{margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--amarelo);max-width:none}
 .hcard svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.qgrid{grid-template-columns:1fr 1fr}
-.qbox li::before{width:16px;height:16px;background:none;border:1.5px solid var(--vermelho);border-radius:50%;box-sizing:border-box}
-.qfoto img{height:58%}
+.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:899.98px){.qgrid{grid-template-columns:1fr 1fr}.qbox{grid-column:1/-1}}
+.qbox li::before{content:none}
 .zbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lj-st{background:var(--fundo);color:var(--amarelo)}
 .lj-bs{display:flex;gap:10px;flex-wrap:wrap}
@@ -472,9 +479,8 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .lj .lj-hor{border-top:1px dashed #e3cfa8}
 .rodape2 .contatos a{color:var(--suave)}
 @media (max-width:899.98px){.faixa .fx{flex-direction:column;align-items:stretch}.hcard{flex:none}}
-@media (max-width:640px){.qgrid{grid-template-columns:1fr}}
+@media (max-width:640px){.qgrid{grid-template-columns:1fr}.qcard>div{padding:20px 20px 24px}}
 .qbox li{position:relative}
-.qbox li::after{content:"";position:absolute;left:5.5px;top:50%;width:4px;height:8px;margin-top:-6px;border:solid var(--vermelho);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
 
 .zap-fixo{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--fundo);color:#fff;border:1.5px solid var(--amarelo);font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .zap-fixo.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
@@ -493,8 +499,6 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .logo-mini{translate:0 -4px}
 @media (min-width:900px){
 body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2){translate:-100px -1px}
-body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2) > picture:nth-child(1){translate:-90px -2px}
-body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2) > picture:nth-child(1) > img:nth-child(2){translate:-4px 8px}
 body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2){translate:0 -23px}
 body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > img:nth-child(1){translate:2px -16px}
 body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-child(3){translate:89px 27px}
@@ -526,12 +530,11 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
         </div>
         <ul class="ab-pills"><li>10 sabores</li><li>Lojas em todas as regiões</li><li>5 lojas</li></ul>
       </div>
-      <div class="ab-foto"><picture><source media="(min-width:900px)" srcset="img/hero-vertical.jpg"><img src="img/hero.jpg" alt="Tábuas de madeira com os salgados da Coxinha da Hora" width="1200" height="630" fetchpriority="high"></picture><span>Foto real do nosso produto</span></div>
+      <div class="ab-foto"><div class="ab-slides" id="ab-slides"><picture><source media="(min-width:900px)" srcset="img/hero-vertical.jpg"><img class="on" src="img/hero.jpg" alt="Tábuas de madeira com os salgados da Coxinha da Hora" width="1200" height="630" fetchpriority="high"></picture><img src="img/coxinha-frango.jpg" alt="Coxinha de Frango" loading="lazy" style="object-position:50% 40%"><img src="img/bolinha-queijo.jpg" alt="Bolinha de Queijo" loading="lazy" style="object-position:45% 55%"><img src="img/mini-churros.jpg" alt="Mini Churros" loading="lazy" style="object-position:60% 55%"><img src="img/bauruzinho.jpg" alt="Bauruzinho" loading="lazy" style="object-position:55% 55%"><img src="img/calabresa-provolone.jpg" alt="Calabresa com Provolone" loading="lazy" style="object-position:55% 55%"><img src="img/bolinho-carne.jpg" alt="Bolinho de Carne" loading="lazy" style="object-position:55% 60%"><img src="img/maravilha-milho.jpg" alt="Maravilha de Milho" loading="lazy" style="object-position:55% 60%"><img src="img/bacalhau.jpg" alt="Bacalhau Tradicional" loading="lazy" style="object-position:50% 55%"><img src="img/kibe.jpg" alt="Kibe Especial" loading="lazy" style="object-position:50% 60%"><img src="img/tres-queijos.jpg" alt="Três Queijos" loading="lazy" style="object-position:50% 55%"><img src="img/combos-churros.jpg" alt="Combos e porções da Coxinha da Hora" loading="lazy" style="object-position:55% 60%"></div><div class="ab-dots" id="ab-dots" aria-label="Fotos dos produtos"></div><span>Foto real do nosso produto</span></div>
     </div>
     <div class="ab-canais">
       <h2>Peça pelo canal que preferir</h2>
       <div class="ab-cards">
-        <a class="ab-card" href="#lojas"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.5 0 19M12 2.5c-3 3-3 16.5 0 19"/></svg></i><b>Site</b><small>Peça online no nosso e-commerce e acumule pontos de fidelidade.</small></a>
         <a class="ab-card" data-id="whatsapp" href="https://wa.me/5511977253840?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></i><b>WhatsApp</b><small>Fale com a nossa central de atendimento e faça o seu pedido.</small></a>
         <a class="ab-card" data-id="telefone" href="tel:08008007805"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i><b>Telefone</b><small>Prefere ligar? Fale com a nossa central de atendimento: 0800 800 7805.</small></a>
         <a class="ab-card" href="#lojas"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6"/></svg></i><b>Balcão</b><small>Compre no balcão da nossa loja mais próxima de você.</small></a>
@@ -543,10 +546,9 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     <div class="cx fx">
       <div>
         <p class="kicker">Horário de funcionamento</p>
-        <h2>Abertos das 11h às 22h30.</h2>
+        <h2>Aberto das 11h às 22h30.</h2>
         <p class="sub">Enquanto muitos restaurantes e deliveries já fecharam, a gente continua fritando salgado fresquinho para você.</p>
       </div>
-      <div class="hcard"><div class="hl"><span>Domingo a domingo</span><b>11h às 22h30</b></div><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6"/></svg>Temos lojas em todas as regiões de São Paulo</p></div>
     </div>
   </section>
 
@@ -592,15 +594,23 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 
     </div>
   </section>
-  <section class="qual" id="qualidade" aria-label="Qualidade">
+  <section class="qual" id="qualidade" aria-label="Qualidade, porções e combos">
     <div class="cx qgrid">
+      <article class="qcard porcoes">
+        <img src="img/porcoes.jpg" alt="Porção de bolinhas de queijo da Coxinha da Hora, uma delas aberta com o queijo derretido" loading="lazy" width="792" height="568">
+        <div><span class="kicker">Porções</span><h2>O melhor custo-benefício com os sabores do seu jeito.</h2><p>Salgados e churros a partir de 20 unidades, até o tamanho da sua necessidade.</p></div>
+      </article>
+      <article class="qcard combos">
+        <img src="img/combos.jpg" alt="Combo da Coxinha da Hora com cesta de salgados, mini churros, molhos e refrigerante" loading="lazy" width="792" height="568">
+        <div><span class="kicker">Combos</span><h2>A solução completa com salgados, churros e refrigerante.</h2><p>Tamanhos para você, amigos ou para sua festa.</p></div>
+      </article>
       <div class="qbox">
         <p class="kicker" style="color:var(--vermelho);margin:0">Qualidade</p>
         <h2>Procedência que dá para sentir.</h2>
         <p>Cuidamos da qualidade e da procedência dos nossos produtos e dos nossos insumos, do recheio à massa.</p>
-        <ul><li>Fritos na hora, sempre fresquinhos</li><li>Massa leve e muito recheio</li><li>Crocantes por fora, cremosos por dentro</li></ul>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg> Fritos na hora, sempre fresquinhos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg> Massa leve e muito recheio</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg> Crocantes por fora, cremosos por dentro</li></ul>
+        <img class="logo-q" src="img/logo.png" alt="Coxinha da Hora" width="420" height="246" loading="lazy">
       </div>
-      <figure class="qfoto" style="margin:0"><img src="img/combos-churros.jpg" alt="Mini churros com doce de leite" loading="lazy" style="object-position:55% 60%"><div><span class="kicker">Combos e porções</span><h3>Salgados, churros e refri no mesmo pedido.</h3><p>Nossos combos vêm com salgados, mini churros de sobremesa e refrigerante.</p></div></figure>
     </div>
   </section>
 
@@ -615,8 +625,8 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   <section class="lojas2" id="lojas" aria-labelledby="t-lojas">
     <div class="cx">
       <p class="kicker">Onde estamos</p>
-      <h2 id="t-lojas">Compre no balcão da loja mais próxima de você</h2>
-      <p class="sub">Cinco lojas em São Paulo, uma em cada região. Escolha a mais perto de você e vá ao balcão.</p>
+      <h2 id="t-lojas">Escolha a mais perto de você e compre direto no balcão</h2>
+      <p class="sub">Cinco lojas em São Paulo, uma em cada região.</p>
       <div class="cepbox">
         <h3>Qual loja fica mais perto de você?</h3>
         <form id="cepform" novalidate>
@@ -742,6 +752,18 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   document.addEventListener('keydown',function(e){
     if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-sabor]')){e.preventDefault();e.target.click()}
   });
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('ab-slides'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('img')),i=0,t=null,movel=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function ir(k){i=(k+imgs.length)%imgs.length;imgs.forEach(function(im,n){im.classList.toggle('on',n===i)})}
+  function iniciar(){clearInterval(t);if(movel)t=setInterval(function(){if(!document.hidden)ir(i+1)},10000)}
+  box.addEventListener('click',function(){ir(i+1);iniciar()});
+  box.parentNode.addEventListener('mouseenter',function(){clearInterval(t)});
+  box.parentNode.addEventListener('mouseleave',iniciar);
+  ir(0);iniciar();
 })();
 </script>
 <script>
