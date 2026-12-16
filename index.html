@@ -505,17 +505,42 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > img:nth-chi
 body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-child(3){translate:89px 27px}
 body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1){translate:-79px -41px}
 }
+/* cabeçalho no celular: logo centrado na altura, à esquerda, e botão do WhatsApp à direita */
+@media (max-width:699.98px){
+  .logo-mini{translate:none;height:34px}
+  .topo-in{justify-content:space-between;gap:12px}
+  .topo-in>.menu-dir{display:flex;align-items:center}
+  .menu a.menu-zap{padding:8px 14px;font-size:13.5px}
+}
+
+/* menu hambúrguer no celular */
+.hamb{display:none}
+@media (max-width:699.98px){
+  .hamb{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:12px;border:1.5px solid var(--borda);background:transparent;color:#fff1db;cursor:pointer}
+  .hamb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .hamb .h-fecha{display:none}
+  .topo.menu-on .hamb{border-color:var(--amarelo);color:var(--amarelo)}
+  .topo.menu-on .hamb .h-abre{display:none}
+  .topo.menu-on .hamb .h-fecha{display:inline}
+  .hamb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .topo-in>.menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));background:var(--fundo);border-bottom:1px solid var(--borda);box-shadow:0 14px 28px rgba(0,0,0,.35)}
+  .topo.menu-on .topo-in>.menu{display:flex}
+  .topo-in>.menu a{padding:14px 6px;font-size:17px;border-radius:0;border-bottom:1px dashed var(--borda)}
+  .topo-in>.menu a:last-child{border-bottom:0}
+}
+
 </style>
 </head>
 <body>
 <header class="topo"><div class="topo-in">
     <a href="#" aria-label="Coxinha da Hora, início"><img class="logo-mini" src="img/logo.png" alt="Coxinha da Hora" width="420" height="246"></a>
-    <nav class="menu" aria-label="Seções da página">
+    <nav class="menu" id="menu-topo" aria-label="Seções da página">
       <a href="#inicio">Como pedir</a>
       <a href="#sabores">Sabores</a>
       <a href="#horario">Horário</a>
       <a href="#lojas">Lojas</a>
     </nav>
+    <button type="button" class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h-abre" d="M4 7h16M4 12h16M4 17h16"/><path class="h-fecha" d="M6 6l12 12M18 6L6 18"/></svg></button>
     
   </div></header>
 <main>
@@ -708,6 +733,25 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 
 
 
+<script>
+(function(){
+  var topo=document.querySelector('.topo'),b=document.getElementById('hamb'),m=document.getElementById('menu-topo');
+  if(!topo||!b||!m) return;
+  function set(v){topo.classList.toggle('menu-on',v);b.setAttribute('aria-expanded',v?'true':'false');b.setAttribute('aria-label',v?'Fechar menu':'Abrir menu')}
+  b.addEventListener('click',function(){set(!topo.classList.contains('menu-on'))});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',function(e){if(topo.classList.contains('menu-on')&&!topo.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&topo.classList.contains('menu-on')){set(false);b.focus()}});
+  window.addEventListener('resize',function(){if(innerWidth>=700)set(false)});
+})();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('.topo');if(!h) return;
+  function med(){document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px')}
+  med();window.addEventListener('resize',med);window.addEventListener('load',med);
+})();
+</script>
 <script>
 (function(){
   var fixo=document.getElementById('zap-fixo'),alvo=document.querySelector('#whatsapp .zbtn');
