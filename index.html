@@ -576,15 +576,19 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 .faixa .fx>div:first-child{max-width:none}
 .h-linha{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px}
 .h-linha h2{margin:0!important}
-.st-loja{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 13px;border-radius:999px;font-size:15px;font-weight:800;line-height:1;white-space:nowrap;color:#fff;box-shadow:0 2px 0 rgba(28,16,10,.18)}
+.st-loja{display:inline-flex;align-items:center;gap:9px;padding:6px 16px 6px 6px;border-radius:999px;font-size:15px;font-weight:800;line-height:1;white-space:nowrap;color:#fff;box-shadow:0 2px 0 rgba(28,16,10,.18)}
 .st-loja[hidden]{display:none}
 .st-loja.aberto{background:#14833b}
 .st-loja.fechado{background:#c8102e}
-.st-loja i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
+.st-loja i{width:28px;height:28px;border-radius:50%;background:#fff;flex:none;display:grid;place-items:center}
+.st-loja i svg{width:17px;height:17px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st-loja.aberto i svg{stroke:#14833b}
+.st-loja.fechado i svg{stroke:#c8102e}
+.st-loja.aberto .st-fe,.st-loja.fechado .st-ab{display:none}
 .st-loja.aberto i{animation:st-pulsa 1.6s ease-in-out infinite}
 @keyframes st-pulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){.st-loja.aberto i{animation:none}}
-@media (max-width:520px){.st-loja{font-size:14px;padding:8px 14px 8px 11px}}
+@media (max-width:520px){.st-loja{font-size:14px;padding:5px 14px 5px 5px}.st-loja i{width:26px;height:26px}.st-loja i svg{width:16px;height:16px}}
 @media (min-width:700px){.h-linha{flex-wrap:nowrap}.st-loja{margin-left:auto}}
 </style>
 </head>
@@ -629,7 +633,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     <div class="cx fx">
       <div>
         <p class="kicker">Horário de funcionamento</p>
-        <div class="h-linha"><h2>Aberto das 11h às 22h30.</h2><span class="st-loja" id="st-loja" role="status" hidden><i aria-hidden="true"></i><span></span></span></div>
+        <div class="h-linha"><h2>Aberto das 11h às 22h30.</h2><span class="st-loja" id="st-loja" role="status" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4"/><path d="M5 21v-10.15"/><path d="M19 21v-10.15"/><path class="st-ab" d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4"/><path class="st-fe" d="M9 21v-6h6v6M9 18h6"/></svg></i><span></span></span></div>
         <p class="sub">Enquanto muitos restaurantes e deliveries já fecharam, a gente continua fritando salgado fresquinho para você.</p>
       </div>
     </div>
