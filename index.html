@@ -893,7 +893,10 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   var lado=document.getElementById('nav-lado'),topo=document.querySelector('.topo');if(!lado||!topo||!window.matchMedia) return;
   var mq=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),links=lado.querySelectorAll('a'),on=null;
   function ver(){var v=mq.matches;if(v===on) return;on=v;lado.classList.toggle('on',v);topo.classList.toggle('menu-lado',v);[].forEach.call(links,function(a){a.tabIndex=v?0:-1})}
-  ver();window.addEventListener('resize',ver);
+  // altura fixa: o meio dos ícones fica na altura do meio da foto do topo (como ela aparece ao abrir a página)
+  var foto=document.querySelector('#inicio .ab-foto');
+  function alinha(){if(!foto||!mq.matches){lado.style.top='';return}var r=foto.getBoundingClientRect(),c=r.top+window.scrollY+r.height/2,m=lado.offsetHeight/2+12;lado.style.top=Math.max(m,Math.min(c,window.innerHeight-m))+'px'}
+  ver();alinha();window.addEventListener('resize',function(){ver();alinha()});window.addEventListener('load',alinha);
 })();
 </script>
 <script>
