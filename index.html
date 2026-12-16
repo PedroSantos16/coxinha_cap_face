@@ -128,6 +128,7 @@ a.seta[data-seta],a.seta#seta{display:none!important}
 @media (max-width:360px){.acoes{grid-template-columns:1fr}.cep{flex-direction:column}}
 
 [id]{scroll-margin-top:84px}
+#lojas{scroll-margin-top:-10px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .hero>*{min-width:0}
 picture{display:block}
@@ -749,7 +750,9 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     var f=e.target.closest('figure[data-sabor]');
     if(f){evento('click_fazer_pedido_foto',{sabor:f.getAttribute('data-sabor')});var l=document.getElementById('lojas');if(l)l.scrollIntoView({behavior:'smooth'});return}
     var a=e.target.closest('a[href]'); if(!a) return;
-    var h=a.getAttribute('href'),loja=a.closest('.lj'),nome=loja?loja.querySelector('h3').textContent:'';
+    var h=a.getAttribute('href');
+    if(h.charAt(0)==='#'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){var alvoId=h.slice(1),dest=alvoId?document.getElementById(alvoId):null;e.preventDefault();if(dest)dest.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});return}
+    var loja=a.closest('.lj'),nome=loja?loja.querySelector('h3').textContent:'';
     if(/cardapioweb\.com/.test(h)) evento('click_pedido',{tipo:/^https:\/\/balcao\./.test(h)?'balcao':'delivery',loja:nome});
     else if(/wa\.me\//.test(h)) evento('click_whatsapp',{secao:secao(a)});
     else if(/^tel:/.test(h)) evento('click_telefone',{secao:secao(a)});
