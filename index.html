@@ -287,6 +287,7 @@ main>section.abertura{gap:20px}
 .ab-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .ab-slides img.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.ab-slides img{transition:none}}
+@media (min-width:900px){.ab-foto{width:min(100%,430px)}.ab-slides{aspect-ratio:43/45;max-height:min(58vh,450px)}}
 .ab-foto span{position:absolute;background:rgba(28,16,10,.88);color:#fff;font-weight:700;border-radius:999px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:7px 12px;bottom:10px}
 .ab-canais h2{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--amarelo);letter-spacing:.01em}
 .ab-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -531,7 +532,7 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 /* ajustes de layout feitos no editor (Pedro, 04/12): valem em tela larga; no celular o layout segue o original */
 .logo-mini{translate:0 -4px}
 @media (min-width:900px){
-body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2){translate:-100px -1px}
+body > main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > div:nth-child(2){translate:0 -1px}
 body > main:nth-child(2) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2){translate:0 -23px}
 body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > img:nth-child(1){translate:2px -16px}
 body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-child(3){translate:89px 27px}
