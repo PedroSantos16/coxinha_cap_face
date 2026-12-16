@@ -573,6 +573,19 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   .topo-in>.menu a:last-child{border-bottom:0}
 }
 
+.faixa .fx>div:first-child{max-width:none}
+.h-linha{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px}
+.h-linha h2{margin:0!important}
+.st-loja{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 13px;border-radius:999px;font-size:15px;font-weight:800;line-height:1;white-space:nowrap;color:#fff;box-shadow:0 2px 0 rgba(28,16,10,.18)}
+.st-loja[hidden]{display:none}
+.st-loja.aberto{background:#14833b}
+.st-loja.fechado{background:#c8102e}
+.st-loja i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
+.st-loja.aberto i{animation:st-pulsa 1.6s ease-in-out infinite}
+@keyframes st-pulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.st-loja.aberto i{animation:none}}
+@media (max-width:520px){.st-loja{font-size:14px;padding:8px 14px 8px 11px}}
+@media (min-width:700px){.h-linha{flex-wrap:nowrap}.st-loja{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -617,7 +630,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     <div class="cx fx">
       <div>
         <p class="kicker">Horário de funcionamento</p>
-        <h2>Aberto das 11h às 22h30.</h2>
+        <div class="h-linha"><h2>Aberto das 11h às 22h30.</h2><span class="st-loja" id="st-loja" role="status" hidden><i aria-hidden="true"></i><span></span></span></div>
         <p class="sub">Enquanto muitos restaurantes e deliveries já fecharam, a gente continua fritando salgado fresquinho para você.</p>
       </div>
     </div>
@@ -999,6 +1012,15 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     })
     .then(function(){btn.disabled=false});
   });
+})();
+</script>
+<script>
+(function(){
+  // aberto/fechado agora pelo horário de São Paulo (todas as lojas: 11h às 22h30, todos os dias)
+  var el=document.getElementById('st-loja');if(!el) return;var tx=el.querySelector('span');
+  function agora(){try{var p=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}catch(e){var d=new Date();return ((d.getUTCHours()+21)%24)*60+d.getUTCMinutes()}}
+  function atualiza(){var t=agora(),ab=t>=660&&t<1350;el.className='st-loja '+(ab?'aberto':'fechado');tx.textContent=ab?'Aberto agora':'Fechado agora';el.hidden=false}
+  atualiza();setInterval(atualiza,30000);
 })();
 </script>
 </body>
