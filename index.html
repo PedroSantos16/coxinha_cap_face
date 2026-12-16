@@ -722,9 +722,14 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 </script>
 <script>
 (function(){
-  var id=window.CDH_GA4||'';
+  var id=window.CDH_GA4||'',gtm=window.CDH_GTM||'',temGtm=/^GTM-[A-Z0-9]+$/.test(gtm);
   window.dataLayer=window.dataLayer||[];
   function gtag(){window.dataLayer.push(arguments)}
+  // Google Tag Manager: o contêiner decide o que mandar ao Analytics (tags e acionadores configurados no GTM)
+  if(temGtm){
+    window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var m=document.createElement('script');m.async=true;m.src='https://www.googletagmanager.com/gtm.js?id='+gtm;document.head.appendChild(m);
+  }
   if(/^G-[A-Z0-9]+$/.test(id)){
     var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(g);
     gtag('js',new Date());
@@ -732,6 +737,8 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     gtag('config',id,{linker:{domains:['app.cardapioweb.com','balcao.cardapioweb.com']}});
   }
   function evento(nome,dados){
+    // no GTM cada clique chega como evento personalizado do dataLayer (mesmo nome), com os dados junto
+    if(temGtm){var d={event:nome};for(var k in dados||{})d[k]=dados[k];window.dataLayer.push(d)}
     if(!/^G-[A-Z0-9]+$/.test(id)) return;
     try{gtag('event',nome,dados||{})}catch(e){}
   }

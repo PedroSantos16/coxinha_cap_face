@@ -1,3 +1,5 @@
-// Configuração da landing. Cole o ID de medição do Google Analytics 4 (começa com G-) entre as aspas.
-// Enquanto estiver vazio, o Analytics fica desligado e nenhum evento é enviado.
+// Configuração da landing.
+// Google Tag Manager: ID do contêiner (começa com GTM-). Os cliques vão para o dataLayer como eventos personalizados.
+window.CDH_GTM = "GTM-K868TDNJ";
+// Google Analytics 4 direto (começa com G-). Deixe vazio se o GA4 já for configurado dentro do GTM, para não contar em dobro.
 window.CDH_GA4 = "";
