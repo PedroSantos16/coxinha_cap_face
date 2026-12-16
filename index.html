@@ -1007,8 +1007,10 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     });
   }
   function coords(cep){
-    return get('https://brasilapi.com.br/api/cep/v2/'+cep).then(function(j){var c=j.location&&j.location.coordinates;if(!c||!c.latitude)throw 0;return {lat:+c.latitude,lng:+c.longitude,end:[j.street,j.neighborhood,j.city].filter(Boolean).join(', ')}})
-    .catch(function(){return get('https://cep.awesomeapi.com.br/json/'+cep).then(function(j){if(!j.lat||!j.lng)throw 0;return {lat:+j.lat,lng:+j.lng,end:[j.address,j.district,j.city].filter(Boolean).join(', ')}})})
+    // 1º AwesomeAPI (coordenada da rua); 2º BrasilAPI, que para muitos CEPs de SP devolve só o centro da cidade
+    // (-23.5475,-46.63611) e jogava tudo para o Belenzinho: esse ponto genérico é descartado; 3º ViaCEP + mapa
+    return get('https://cep.awesomeapi.com.br/json/'+cep).then(function(j){if(!j.lat||!j.lng)throw 0;return {lat:+j.lat,lng:+j.lng,end:[j.address,j.district,j.city].filter(Boolean).join(', ')}})
+    .catch(function(){return get('https://brasilapi.com.br/api/cep/v2/'+cep).then(function(j){var c=j.location&&j.location.coordinates;if(!c||!c.latitude||(+c.latitude===-23.5475&&+c.longitude===-46.63611))throw 0;return {lat:+c.latitude,lng:+c.longitude,end:[j.street,j.neighborhood,j.city].filter(Boolean).join(', ')}})})
     .catch(function(){return viacep(cep)});
   }
   var pop=document.getElementById('cep-pop'),cpK=document.getElementById('cp-k'),cpT=document.getElementById('cp-t'),cpCard=document.getElementById('cp-card'),cpAp=document.getElementById('cp-aprox'),volta=null;
