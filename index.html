@@ -807,7 +807,12 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   var ALVO='a[href*="wa.me/"],a[href^="tel:"],a[href*="google.com/maps"],a[href*="cardapioweb.com/"]';
   if(emQuadro)[].forEach.call(document.querySelectorAll(ALVO),function(a){a.setAttribute('data-href',a.getAttribute('href'));a.removeAttribute('href');a.setAttribute('role','link');a.tabIndex=0;a.style.cursor='pointer'});
   function sai(u){var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';l.setAttribute('data-sai','1');document.body.appendChild(l);l.click();l.remove()}
-  function ir(){var u=url;parar();box.hidden=true;if(emQuadro){sai(u);return}if(tel){location.href=u;return}var w=null;try{w=window.open(u,'_blank','noopener')}catch(e){}if(!w)location.href=u}
+  // tudo abre em outra aba; a ligação (tel:) só chama o discador, sem sair da página
+  function ir(){var u=url;parar();if(tel){box.hidden=true;location.href=u;return}if(emQuadro){box.hidden=true;sai(u);return}
+    var w=null;try{w=window.open(u,'_blank')}catch(e){}
+    if(w){try{w.opener=null}catch(e){}box.hidden=true;return}
+    // o navegador bloqueou a aba nova (abertura automática sem toque): o aviso fica e pede o toque, sem trocar esta página
+    barw.hidden=true;tit.textContent='Toque para abrir';desc.textContent='Seu navegador bloqueou a abertura automática em outra aba. Toque em Abrir agora.';abrir.hidden=false;abrir.textContent='Abrir agora';cancelar.textContent='Cancelar';abrir.focus()}
   function anima(){var r=Math.max(0,(fim-Date.now())/10000);bar.style.transform='scaleX('+r+')';if(r>0)raf=requestAnimationFrame(anima)}
   function abre(u,orig){url=u;volta=orig;tel=/^tel:/i.test(u);mapa=/google\.com\/maps/.test(u);card=/cardapioweb\.com\//.test(u);parar();
     var num=fmt(u.replace(/^tel:/i,'').replace(/\D/g,''));
