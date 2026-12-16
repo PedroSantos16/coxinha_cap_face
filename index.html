@@ -624,6 +624,12 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 .nav-lado a[data-id=whatsapp] svg{stroke:#25D366;color:#25D366}
 .zbtn[data-id=whatsapp]{color:#25D366;padding:15px 30px;font-size:16px;gap:10px}
 .zbtn[data-id=whatsapp] svg{stroke:#25D366;width:22px;height:22px}
+/* logo em selo no canto da foto (só no computador) */
+.logo-selo{display:none}@media (min-width:900px) and (hover:hover) and (pointer:fine){.ab-foto{overflow:visible}.ab-slides{border-radius:23px;overflow:hidden}.ab-foto{width:min(100%,405px)}.ab-slides{aspect-ratio:405/345;max-height:none}.logo-selo{position:absolute;z-index:3;top:-88px;left:-95px;width:150px;height:150px;border-radius:50%;background:#fff1db;border:3px solid var(--amarelo);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 10px 26px rgba(0,0,0,.4)}.logo-selo img{width:116px;height:auto}}
+/* logo acima dos textos da abertura (só no computador; no celular o logo já está no cabeçalho) */
+.ab-logo{display:none}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.ab-logo{display:block;width:200px;height:auto;margin-bottom:6px}}
+@media (min-width:900px) and (hover:hover) and (pointer:fine) and (max-height:820px){.ab-logo{width:150px;margin-bottom:0}}
 /* contraste mais suave sobre o fundo escuro */
 .link,.btn-aval,.menu a,.ab-card,.benef,.sab,.qcard,.rodape2,.rodape2 .contatos a,.hcard,.nav-lado a{color:#efe4d6}
 </style>
@@ -643,6 +649,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   <section class="abertura" id="inicio" aria-label="Início">
     <div class="ab-grid">
       <div class="ab-txt">
+        <img class="ab-logo" src="img/logo.png" alt="Coxinha da Hora" width="420" height="246">
         <p class="ab-eyebrow">Fritos na hora · Massa leve · Muito recheio</p>
         <h1>Crocante por fora, <span>cremoso por dentro.</span></h1>
         <p class="ab-lead">Salgados fresquinhos, fritos na hora. Abertos todos os dias até as 22h30. Temos lojas em todas as regiões de São Paulo.</p>
