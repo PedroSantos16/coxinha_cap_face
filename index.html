@@ -489,12 +489,12 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .zap-fixo:hover{background:#6b6560;border-color:#6b6560}
 .zap-fixo:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.zap-fixo{transition:opacity .01s;transform:none}}
-/* no computador o menu fica fixo na lateral esquerda como ícones e sai do topo; no celular e tablet continua o hambúrguer */
+/* no computador o menu fica fixo na lateral direita como ícones e sai do topo; no celular e tablet continua o hambúrguer */
 .nav-lado{display:none}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
-  .nav-lado{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:10px;visibility:hidden;transition:visibility 0s linear .7s;pointer-events:none}
+  .nav-lado{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;visibility:hidden;transition:visibility 0s linear .7s;pointer-events:none}
   .nav-lado.on{visibility:visible;transition-delay:0s;pointer-events:auto}
-  .nav-lado a{display:flex;align-items:center;height:48px;padding:0 13px;border-radius:999px;background:var(--fundo);color:#fff;border:1.5px solid var(--amarelo);font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.4);opacity:0;transform:translateX(-36px) scale(.85);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.3,1.2),background .2s,border-color .2s}
+  .nav-lado a{display:flex;flex-direction:row-reverse;align-items:center;height:48px;padding:0 13px;border-radius:999px;background:var(--fundo);color:#fff;border:1.5px solid var(--amarelo);font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.4);opacity:0;transform:translateX(36px) scale(.85);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.3,1.2),background .2s,border-color .2s}
   .nav-lado a:nth-child(2){transition-delay:.08s,.08s,0s,0s}
   .nav-lado a:nth-child(3){transition-delay:.16s,.16s,0s,0s}
   .nav-lado a:nth-child(4){transition-delay:.24s,.24s,0s,0s}
@@ -503,7 +503,7 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--amarelo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .nav-lado span{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s ease,margin .3s ease}
   .nav-lado a:hover,.nav-lado a:focus-visible{background:#6b6560;border-color:#6b6560}
-  .nav-lado a:hover span,.nav-lado a:focus-visible span{max-width:120px;opacity:1;margin-left:9px}
+  .nav-lado a:hover span,.nav-lado a:focus-visible span{max-width:120px;opacity:1;margin-right:9px}
   .nav-lado a:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .topo .topo-in>.menu{display:none}
 }
@@ -889,7 +889,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 </script>
 <script>
 (function(){
-  // no computador o menu fica fixo na lateral esquerda como ícones (o topo não mostra mais os links)
+  // no computador o menu fica fixo na lateral direita como ícones (o topo não mostra mais os links)
   var lado=document.getElementById('nav-lado'),topo=document.querySelector('.topo');if(!lado||!topo||!window.matchMedia) return;
   var mq=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),links=lado.querySelectorAll('a'),on=null;
   function ver(){var v=mq.matches;if(v===on) return;on=v;lado.classList.toggle('on',v);topo.classList.toggle('menu-lado',v);[].forEach.call(links,function(a){a.tabIndex=v?0:-1})}
