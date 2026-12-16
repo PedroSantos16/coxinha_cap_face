@@ -489,7 +489,7 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .zap-fixo:hover{background:#6b6560;border-color:#6b6560}
 .zap-fixo:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.zap-fixo{transition:opacity .01s;transform:none}}
-/* ao descer, o menu do topo vira ícones na lateral esquerda: só no computador (tela larga, mouse); no celular e tablet não existe */
+/* no computador o menu fica fixo na lateral esquerda como ícones e sai do topo; no celular e tablet continua o hambúrguer */
 .nav-lado{display:none}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
   .nav-lado{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:10px;visibility:hidden;transition:visibility 0s linear .7s;pointer-events:none}
@@ -503,13 +503,9 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado a:hover,.nav-lado a:focus-visible{background:#6b6560;border-color:#6b6560}
   .nav-lado a:hover span,.nav-lado a:focus-visible span{max-width:120px;opacity:1;margin-left:9px}
   .nav-lado a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .topo .topo-in>.menu a{display:inline-block;transition:opacity .35s ease,transform .45s ease}
-  .topo .topo-in>.menu a:nth-child(2){transition-delay:.06s}
-  .topo .topo-in>.menu a:nth-child(3){transition-delay:.12s}
-  .topo.menu-lado .topo-in>.menu{visibility:hidden;transition:visibility 0s linear .6s}
-  .topo.menu-lado .topo-in>.menu a{opacity:0;transform:translate(-28px,-6px)}
+  .topo .topo-in>.menu{display:none}
 }
-@media (prefers-reduced-motion:reduce){.nav-lado a,.topo .topo-in>.menu a{transition:opacity .01s!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.nav-lado a{transition:opacity .01s!important;transform:none!important}}
 
 .zap-aviso{position:fixed;inset:0;z-index:62;display:grid;place-items:center;padding:16px;background:rgba(20,10,5,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .za-box{width:min(100%,420px);background:var(--fundo);border:2px solid var(--amarelo);border-radius:22px;padding:24px 22px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
@@ -891,11 +887,11 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 </script>
 <script>
 (function(){
-  // ao descer além do topo, os links do menu passam para a lateral esquerda como ícones (só no computador)
+  // no computador o menu fica fixo na lateral esquerda como ícones (o topo não mostra mais os links)
   var lado=document.getElementById('nav-lado'),topo=document.querySelector('.topo');if(!lado||!topo||!window.matchMedia) return;
   var mq=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),links=lado.querySelectorAll('a'),on=null;
-  function ver(){var v=mq.matches&&window.scrollY>Math.min(window.innerHeight*.6,480);if(v===on) return;on=v;lado.classList.toggle('on',v);topo.classList.toggle('menu-lado',v);[].forEach.call(links,function(a){a.tabIndex=v?0:-1})}
-  ver();window.addEventListener('scroll',ver,{passive:true});window.addEventListener('resize',ver);
+  function ver(){var v=mq.matches;if(v===on) return;on=v;lado.classList.toggle('on',v);topo.classList.toggle('menu-lado',v);[].forEach.call(links,function(a){a.tabIndex=v?0:-1})}
+  ver();window.addEventListener('resize',ver);
 })();
 </script>
 <script>
