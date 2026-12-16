@@ -819,27 +819,32 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 (function(){
   var box=document.getElementById('zap-aviso'),n=document.getElementById('za-n'),bar=document.getElementById('za-bar'),abrir=document.getElementById('za-abrir'),cancelar=document.getElementById('za-cancelar');
   if(!box) return;
-  var url='',t=null,fim=0,volta=null,raf=null,tel=false,mapa=false,card=false;
+  var url='',t=null,fim=0,volta=null,raf=null,tel=false,mapa=false,card=false,dest='',lojaNm='';
+  function ev(n,d){if(window.cdhEvento)window.cdhEvento(n,d)}
   var ic=document.getElementById('za-ic'),barw=document.getElementById('za-barw'),tit=document.getElementById('za-t'),desc=document.getElementById('za-d');
   var ua=navigator.userAgent||'',celular=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&matchMedia('(pointer:coarse) and (hover:none)').matches);
   var ICZ=ic.innerHTML,ICT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',ICC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',ICM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   function fmt(d){return d.replace(/^(0800)(\d{3})(\d{4})$/,'$1 $2 $3')}
   function parar(){clearInterval(t);cancelAnimationFrame(raf);t=null}
-  function fechar(){parar();box.hidden=true;if(volta&&volta.focus)volta.focus()}
+  function fechar(){if(!box.hidden)ev('aviso_cancelado',{destino:dest,loja:lojaNm,segundos_restantes:t?Math.max(0,Math.ceil((fim-Date.now())/1000)):0});parar();box.hidden=true;if(volta&&volta.focus)volta.focus()}
   var emQuadro=false;try{emQuadro=window.top!==window}catch(e){emQuadro=true}
   // dentro de uma moldura (espelho), quem abre o link é a página de fora: o link fica sem href e só o aviso abre o destino
   var ALVO='a[href*="wa.me/"],a[href^="tel:"],a[href*="google.com/maps"],a[href*="cardapioweb.com/"]';
   if(emQuadro)[].forEach.call(document.querySelectorAll(ALVO),function(a){a.setAttribute('data-href',a.getAttribute('href'));a.removeAttribute('href');a.setAttribute('role','link');a.tabIndex=0;a.style.cursor='pointer'});
   function sai(u){var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';l.setAttribute('data-sai','1');document.body.appendChild(l);l.click();l.remove()}
   // tudo abre em outra aba; a ligação (tel:) só chama o discador, sem sair da página
-  function ir(){var u=url;parar();if(tel){box.hidden=true;location.href=u;return}if(emQuadro){box.hidden=true;sai(u);return}
+  function ir(e){var u=url,modo=e&&e.type?'botao':'tempo';parar();ev('aviso_confirmado',{destino:dest,loja:lojaNm,modo:modo});if(tel){box.hidden=true;location.href=u;return}if(emQuadro){box.hidden=true;sai(u);return}
     var w=null;try{w=window.open(u,'_blank')}catch(e){}
     if(w){try{w.opener=null}catch(e){}box.hidden=true;return}
+    ev('aviso_bloqueado',{destino:dest,loja:lojaNm});
     // o navegador bloqueou a aba nova (abertura automática sem toque): o aviso fica e pede o toque, sem trocar esta página
     barw.hidden=true;tit.textContent='Toque para abrir';desc.textContent='Seu navegador bloqueou a abertura automática em outra aba. Toque em Abrir agora.';abrir.hidden=false;abrir.textContent='Abrir agora';cancelar.textContent='Cancelar';abrir.focus()}
   function anima(){var r=Math.max(0,(fim-Date.now())/10000);bar.style.transform='scaleX('+r+')';if(r>0)raf=requestAnimationFrame(anima)}
   function abre(u,orig){url=u;volta=orig;tel=/^tel:/i.test(u);mapa=/google\.com\/maps/.test(u);card=/cardapioweb\.com\//.test(u);parar();
     var num=fmt(u.replace(/^tel:/i,'').replace(/\D/g,''));
+    var ljx=orig&&orig.closest&&orig.closest('.lj');lojaNm=ljx?ljx.querySelector('h3').textContent:'';
+    dest=mapa?'mapa':card?(/\/\/balcao\./.test(u)?'balcao':'delivery'):tel?'telefone':'whatsapp';
+    ev('aviso_aberto',{destino:dest,loja:lojaNm});
     ic.innerHTML=mapa?ICM:card?ICC:tel?ICT:ICZ;
     if(mapa||card){var lj=orig&&orig.closest&&orig.closest('.lj'),nm=lj?lj.querySelector('h3').textContent:'',bn=nm?' <b>'+nm.replace(/</g,'&lt;')+'</b>':'',balc=/\/\/balcao\./.test(u);
       tit.textContent=mapa?'Vamos abrir o mapa':balc?'Vamos abrir o cardápio do balcão':'Vamos abrir o cardápio do delivery';
@@ -874,7 +879,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   var topo=document.querySelector('.topo'),b=document.getElementById('hamb'),m=document.getElementById('menu-topo');
   if(!topo||!b||!m) return;
   function set(v){topo.classList.toggle('menu-on',v);b.setAttribute('aria-expanded',v?'true':'false');b.setAttribute('aria-label',v?'Fechar menu':'Abrir menu')}
-  b.addEventListener('click',function(){set(!topo.classList.contains('menu-on'))});
+  b.addEventListener('click',function(){var v=!topo.classList.contains('menu-on');set(v);if(window.cdhEvento)window.cdhEvento('menu_celular',{acao:v?'abrir':'fechar'})});
   m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
   document.addEventListener('click',function(e){if(topo.classList.contains('menu-on')&&!topo.contains(e.target))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&topo.classList.contains('menu-on')){set(false);b.focus()}});
@@ -937,18 +942,27 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     try{gtag('event',nome,dados||{})}catch(e){}
   }
   window.cdhEvento=evento;
-  function secao(el){var s=el.closest('section,header,footer,.zap-fixo,.nav-lado');return s?(s.id||s.className||s.tagName.toLowerCase()):'pagina'}
+  function secao(el){var s=el.closest('section,header,footer,.zap-fixo,.nav-lado,#cep-pop');return s?(s.id==='cep-pop'?'popup_cep':(s.id||s.className||s.tagName.toLowerCase())):'pagina'}
+  function norm(t){return (t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_')}
+  // seções que o visitante chegou a ver (uma vez cada, quando metade dela aparece)
+  if('IntersectionObserver' in window){var vistas={},io=new IntersectionObserver(function(es){es.forEach(function(x){var id=x.target.id;if(x.isIntersecting&&!vistas[id]){vistas[id]=1;evento('secao_vista',{secao:id});io.unobserve(x.target)}})},{threshold:.5});
+    [].forEach.call(document.querySelectorAll('main>section[id]'),function(s){io.observe(s)})}
   document.addEventListener('click',function(e){
     var f=e.target.closest('figure[data-sabor]');
     if(f){evento('click_fazer_pedido_foto',{sabor:f.getAttribute('data-sabor')});var l=document.getElementById('lojas');if(l)l.scrollIntoView({behavior:'smooth'});return}
     var a=e.target.closest('a[href],a[data-href]'); if(!a||a.hasAttribute('data-sai')) return;
     var h=a.getAttribute('href')||a.getAttribute('data-href');
+    // cards de canais da abertura (Site, Balcão, WhatsApp, Telefone)
+    var cc=a.closest('.ab-card');if(cc)evento('click_canal',{canal:norm(cc.querySelector('b').textContent)});
+    // menus: ícones da lateral (computador), menu do topo/hambúrguer (celular)
+    var mn=a.closest('#nav-lado,#menu-topo');if(mn)evento('click_menu',{item:norm(a.textContent)||h.replace('#',''),local:mn.id==='nav-lado'?'lateral':(innerWidth<700?'menu_celular':'topo')});
+    else if(h.charAt(0)==='#'&&!cc)evento('click_link_interno',{destino:h.slice(1)||'topo',texto:norm(a.textContent).slice(0,40),secao:secao(a)});
     if(h.charAt(0)==='#'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){var alvoId=h.slice(1),dest=alvoId?document.getElementById(alvoId):null;e.preventDefault();if(dest)dest.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});return}
     var loja=a.closest('.lj'),nome=loja?loja.querySelector('h3').textContent:'';
-    if(/cardapioweb\.com/.test(h)) evento('click_pedido',{tipo:/^https:\/\/balcao\./.test(h)?'balcao':'delivery',loja:nome});
+    if(/cardapioweb\.com/.test(h)) evento('click_pedido',{tipo:/^https:\/\/balcao\./.test(h)?'balcao':'delivery',loja:nome,secao:secao(a)});
     else if(/wa\.me\//.test(h)) evento('click_whatsapp',{secao:secao(a)});
     else if(/^tel:/.test(h)) evento('click_telefone',{secao:secao(a)});
-    else if(/google\.com\/maps/.test(h)) evento('click_como_chegar',{loja:nome});
+    else if(/google\.com\/maps/.test(h)) evento('click_como_chegar',{loja:nome,secao:secao(a)});
     else if(/instagram|facebook|linkedin|youtube|tiktok/.test(h)) evento('click_rede_social',{rede:(/(instagram|facebook|linkedin|youtube|tiktok)/.exec(h)||[])[1]});
     else if(/google\.com\/.*(review|search\?)|g\.page|maps\.app\.goo\.gl/.test(h)) evento('click_avaliar_google',{loja:nome});
   });
@@ -963,7 +977,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   var imgs=[].slice.call(box.querySelectorAll('img')),i=0,t=null,movel=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   function ir(k){i=(k+imgs.length)%imgs.length;imgs.forEach(function(im,n){im.classList.toggle('on',n===i)})}
   function iniciar(){clearInterval(t);if(movel)t=setInterval(function(){if(!document.hidden)ir(i+1)},10000)}
-  box.addEventListener('click',function(){ir(i+1);iniciar()});
+  box.addEventListener('click',function(){ir(i+1);iniciar();if(window.cdhEvento)window.cdhEvento('carrossel_foto',{foto:i+1})});
   box.parentNode.addEventListener('mouseenter',function(){clearInterval(t)});
   box.parentNode.addEventListener('mouseleave',iniciar);
   ir(0);iniciar();
@@ -1024,16 +1038,18 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
         x.save();x.globalAlpha=al;x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.rot*2)));x.restore()});
       if(vivo&&al>0)requestAnimationFrame(passo);else cv.remove()})(t0);
   }
-  document.getElementById('cp-x').addEventListener('click',fechaPop);
-  document.getElementById('cp-outro').addEventListener('click',function(){fechaPop();inp.value='';inp.focus()});
-  pop.addEventListener('click',function(e){if(e.target===pop)fechaPop()});
-  document.addEventListener('keydown',function(e){if(!pop.hidden&&e.key==='Escape'){e.preventDefault();fechaPop()}});
+  function ev(n,d){if(window.cdhEvento)window.cdhEvento(n,d)}
+  document.getElementById('cp-x').addEventListener('click',function(){ev('popup_cep_fechado',{modo:'x'});fechaPop()});
+  document.getElementById('cp-outro').addEventListener('click',function(){ev('popup_cep_buscar_outro',{});fechaPop();inp.value='';inp.focus()});
+  pop.addEventListener('click',function(e){if(e.target===pop){ev('popup_cep_fechado',{modo:'fora'});fechaPop()}});
+  document.addEventListener('keydown',function(e){if(!pop.hidden&&e.key==='Escape'){e.preventDefault();ev('popup_cep_fechado',{modo:'esc'});fechaPop()}});
   // sem as APIs de CEP (fora do ar ou bloqueadas), sugere pela faixa numérica do CEP mais próxima à de cada loja
   function porFaixa(cep){var n=+cep;return lojas.filter(function(l){return l.cep}).sort(function(a,b){return Math.abs(a.cep-n)-Math.abs(b.cep-n)})[0]}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var cep=inp.value.replace(/\D/g,'');
-    if(cep.length!==8||/^(\d)\1{7}$/.test(cep)){res.textContent='CEP inválido. Confira os 8 números.';return}
+    if(cep.length!==8||/^(\d)\1{7}$/.test(cep)){res.textContent='CEP inválido. Confira os 8 números.';ev('busca_cep_erro',{motivo:'invalido'});return}
+    ev('busca_cep',{regiao_cep:cep.slice(0,5)});
     btn.disabled=true;res.textContent='Buscando…';
     coords(cep).then(function(p){
       lojas.forEach(function(l){l.el.classList.remove('perto');l.d=km(p.lat,p.lng,l.lat,l.lng);l.el.classList.add('calc');l.dist.textContent=l.d<=40?l.d.toFixed(1).replace('.',',')+' km de você':''});
@@ -1043,9 +1059,9 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
       if(window.cdhEvento) window.cdhEvento('busca_cep_loja_sugerida',{loja:o.nome});
       abrePop(o,cep,false);
     }).catch(function(err){
-      if(err==='nao-achado'){res.textContent='Não encontramos esse CEP. Confira os números ou escolha uma loja abaixo.';return}
+      if(err==='nao-achado'){res.textContent='Não encontramos esse CEP. Confira os números ou escolha uma loja abaixo.';ev('busca_cep_erro',{motivo:'nao_encontrado'});return}
       var o=/^0[1-5]|^08/.test(cep)&&porFaixa(cep);
-      if(!o){res.textContent='Não conseguimos buscar agora. Tente de novo em instantes, escolha uma loja abaixo ou fale com o atendimento.';return}
+      if(!o){res.textContent='Não conseguimos buscar agora. Tente de novo em instantes, escolha uma loja abaixo ou fale com o atendimento.';ev('busca_cep_erro',{motivo:'falha_busca'});return}
       lojas.forEach(function(l){l.el.classList.remove('perto')});o.el.classList.add('perto');
       res.innerHTML='Sugestão pela faixa do CEP: <b>'+o.nome+'</b>.';
       if(window.cdhEvento) window.cdhEvento('busca_cep_loja_sugerida',{loja:o.nome,aproximado:true});
