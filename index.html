@@ -529,6 +529,21 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 .lj-bs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lj-bs .lj-b{padding:10px 8px;font-size:13px;line-height:1.2}
 .lj-bs .lj-b.contorno{grid-column:1/-1}
+.cep-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(20,10,5,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow-y:auto}
+.cep-pop[hidden]{display:none}
+.cp-box{position:relative;width:min(100%,560px);background:var(--creme);color:var(--tinta);border:3px solid var(--amarelo);border-radius:24px;padding:34px 34px 30px;display:flex;flex-direction:column;gap:6px;box-shadow:0 18px 50px rgba(0,0,0,.5);max-height:calc(100dvh - 32px);overflow-y:auto}
+.cp-box .kicker{margin:0;color:var(--vermelho);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cp-box h2{margin:0;font-size:clamp(26px,4.2vw,36px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--tinta);text-align:left}
+.cp-box .cp-sub{margin:0 0 10px;font-size:15px;color:#3a2410}
+.cp-box .lj{box-shadow:0 6px 24px rgba(28,16,10,.12);padding:24px 26px 26px}
+.cp-box .lj .lj-dist{display:none!important}
+.cp-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:2px solid var(--tinta);background:transparent;color:var(--tinta);display:grid;place-items:center;cursor:pointer;padding:0}
+.cp-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.cp-outro{align-self:flex-start;margin-top:6px;font:inherit;font-weight:700;font-size:14.5px;padding:9px 18px;border-radius:999px;border:1.5px solid #b9a88f;background:#efe9df;color:var(--tinta);cursor:pointer}
+.cp-x:focus-visible,.cp-outro:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
+.cp-aprox{margin:6px 0 0;font-size:12.5px;color:#7a6350}
+@media (max-width:520px){.cp-box{padding:26px 18px 20px;border-radius:20px}.cp-box .lj{padding:18px}.cp-x{top:10px;right:10px;width:38px;height:38px}.cp-box h2{padding-right:34px}}
+
 /* menu hambúrguer no celular */
 .hamb{display:none}
 @media (max-width:699.98px){
@@ -887,6 +902,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   ir(0);iniciar();
 })();
 </script>
+<div class="cep-pop" id="cep-pop" hidden role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="cp-box"><button type="button" class="cp-x" id="cp-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="kicker" id="cp-k"></p><h2 id="cp-t"></h2><p class="cp-sub">Peça pelo delivery ou compre direto no balcão.</p><div id="cp-card"></div><p class="cp-aprox" id="cp-aprox" hidden></p><button type="button" class="cp-outro" id="cp-outro">Buscar outro CEP</button></div></div>
 <script>
 (function(){
   var f=document.getElementById('cepform'); if(!f) return;
@@ -914,6 +930,23 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     .catch(function(){return get('https://cep.awesomeapi.com.br/json/'+cep).then(function(j){if(!j.lat||!j.lng)throw 0;return {lat:+j.lat,lng:+j.lng,end:[j.address,j.district,j.city].filter(Boolean).join(', ')}})})
     .catch(function(){return viacep(cep)});
   }
+  var pop=document.getElementById('cep-pop'),cpK=document.getElementById('cp-k'),cpT=document.getElementById('cp-t'),cpCard=document.getElementById('cp-card'),cpAp=document.getElementById('cp-aprox'),volta=null;
+  lojas.forEach(function(l){var c=/CEP (\d{5})-(\d{3})/.exec(l.el.querySelector('.lj-end').textContent);l.cep=c?+(c[1]+c[2]):null});
+  function fmtCep(c){return c.slice(0,5)+'-'+c.slice(5)}
+  function fechaPop(){pop.hidden=true;document.documentElement.style.overflow='';if(volta&&volta.focus)volta.focus()}
+  function abrePop(loja,cep,aprox){
+    cpK.textContent='Resultado para o CEP '+fmtCep(cep);
+    cpT.textContent='A loja mais próxima é a '+loja.nome+'.';
+    cpCard.innerHTML='';var c=loja.el.cloneNode(true);c.classList.remove('perto','calc');cpCard.appendChild(c);
+    cpAp.hidden=!aprox;cpAp.textContent=aprox?'Sugestão aproximada pela faixa do CEP. Confira o endereço da loja.':'';
+    volta=document.activeElement;pop.hidden=false;document.documentElement.style.overflow='hidden';document.getElementById('cp-x').focus();
+  }
+  document.getElementById('cp-x').addEventListener('click',fechaPop);
+  document.getElementById('cp-outro').addEventListener('click',function(){fechaPop();inp.value='';inp.focus()});
+  pop.addEventListener('click',function(e){if(e.target===pop)fechaPop()});
+  document.addEventListener('keydown',function(e){if(!pop.hidden&&e.key==='Escape'){e.preventDefault();fechaPop()}});
+  // sem as APIs de CEP (fora do ar ou bloqueadas), sugere pela faixa numérica do CEP mais próxima à de cada loja
+  function porFaixa(cep){var n=+cep;return lojas.filter(function(l){return l.cep}).sort(function(a,b){return Math.abs(a.cep-n)-Math.abs(b.cep-n)})[0]}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var cep=inp.value.replace(/\D/g,'');
@@ -925,8 +958,16 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
       o.el.classList.add('perto');
       res.innerHTML='Loja mais próxima de <b>'+p.end.replace(/</g,'&lt;')+'</b>: <b>'+o.nome+'</b>'+(o.d<=40?', a '+o.d.toFixed(1).replace('.',',')+' km em linha reta.':'.');
       if(window.cdhEvento) window.cdhEvento('busca_cep_loja_sugerida',{loja:o.nome});
-      o.el.scrollIntoView({behavior:'smooth',block:'center'});
-    }).catch(function(err){res.textContent=(err==='nao-achado')?'Não encontramos esse CEP. Confira os números ou escolha uma loja abaixo.':'Não conseguimos buscar agora. Tente de novo em instantes, escolha uma loja abaixo ou fale com o atendimento.'})
+      abrePop(o,cep,false);
+    }).catch(function(err){
+      if(err==='nao-achado'){res.textContent='Não encontramos esse CEP. Confira os números ou escolha uma loja abaixo.';return}
+      var o=/^0[1-5]|^08/.test(cep)&&porFaixa(cep);
+      if(!o){res.textContent='Não conseguimos buscar agora. Tente de novo em instantes, escolha uma loja abaixo ou fale com o atendimento.';return}
+      lojas.forEach(function(l){l.el.classList.remove('perto')});o.el.classList.add('perto');
+      res.innerHTML='Sugestão pela faixa do CEP: <b>'+o.nome+'</b>.';
+      if(window.cdhEvento) window.cdhEvento('busca_cep_loja_sugerida',{loja:o.nome,aproximado:true});
+      abrePop(o,cep,true);
+    })
     .then(function(){btn.disabled=false});
   });
 })();
