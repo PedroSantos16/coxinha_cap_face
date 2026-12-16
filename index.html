@@ -1054,8 +1054,8 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   lojas.forEach(function(l){var c=/CEP (\d{5})-(\d{3})/.exec(l.el.querySelector('.lj-end').textContent);l.cep=c?+(c[1]+c[2]):null});
   function fmtCep(c){return c.slice(0,5)+'-'+c.slice(5)}
   function fechaPop(){pop.hidden=true;document.documentElement.style.overflow='';if(volta&&volta.focus)volta.focus()}
-  function abrePop(loja,cep,aprox){
-    cpK.textContent='Resultado para o CEP '+fmtCep(cep);
+  function abrePop(loja,cep,aprox,kicker){
+    cpK.textContent=kicker||('Resultado para o CEP '+fmtCep(cep));
     cpT.textContent='A loja mais próxima é a '+loja.nome+'.';
     cpCard.innerHTML='';var c=loja.el.cloneNode(true);c.classList.remove('perto','calc');cpCard.appendChild(c);
     cpAp.hidden=!aprox;cpAp.textContent=aprox?'Sugestão aproximada pela faixa do CEP. Confira o endereço da loja.':'';
@@ -1108,6 +1108,21 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     })
     .then(function(){btn.disabled=false});
   });
+  // localização em tempo real (recurso nativo do navegador): pede a permissão ao abrir a página,
+  // acompanha a posição e marca a loja mais próxima. A coordenada não sai do navegador: só o nome da loja vai para o GA.
+  if('geolocation' in navigator && window.isSecureContext!==false){
+    var primeira=true,ultima='';
+    navigator.geolocation.watchPosition(function(pos){
+      var la=pos.coords.latitude,lo=pos.coords.longitude;
+      lojas.forEach(function(l){l.el.classList.remove('perto');l.d=km(la,lo,l.lat,l.lng);l.el.classList.add('calc');l.dist.textContent=l.d<=40?l.d.toFixed(1).replace('.',',')+' km de você':''});
+      var o=lojas.slice().sort(function(a,b){return a.d-b.d})[0];
+      o.el.classList.add('perto');
+      res.innerHTML='Pela sua localização, a loja mais próxima é a <b>'+o.nome+'</b>'+(o.d<=40?', a '+o.d.toFixed(1).replace('.',',')+' km em linha reta.':'.');
+      if(primeira){primeira=false;ev('geo_permitida',{});ev('geo_loja_sugerida',{loja:o.nome});if(o.d<=40&&pop.hidden)abrePop(o,'',false,'Pela sua localização')}
+      else if(o.nome!==ultima){ev('geo_loja_sugerida',{loja:o.nome,mudou:true})}
+      ultima=o.nome;
+    },function(e){ev(e.code===1?'geo_negada':'geo_erro',{codigo:e.code})},{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+  }
 })();
 </script>
 <script>
