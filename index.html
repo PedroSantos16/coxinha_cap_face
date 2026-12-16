@@ -489,7 +489,7 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .zap-fixo:hover{background:#6b6560;border-color:#6b6560}
 .zap-fixo:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.zap-fixo{transition:opacity .01s;transform:none}}
-/* no computador o menu fica fixo na lateral direita como ícones e sai do topo; no celular e tablet continua o hambúrguer */
+/* no computador o menu fica fixo na lateral direita como ícones e o cabeçalho some; no celular e tablet continua o cabeçalho com o hambúrguer */
 .nav-lado{display:none}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
   .nav-lado{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;visibility:hidden;transition:visibility 0s linear .7s;pointer-events:none}
@@ -505,7 +505,7 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado a:hover,.nav-lado a:focus-visible{background:#6b6560;border-color:#6b6560}
   .nav-lado a:hover span,.nav-lado a:focus-visible span{max-width:120px;opacity:1;margin-right:9px}
   .nav-lado a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .topo .topo-in>.menu{display:none}
+  .topo{display:none}
 }
 @media (prefers-reduced-motion:reduce){.nav-lado a{transition:opacity .01s!important;transform:none!important}}
 
