@@ -429,6 +429,11 @@ main>section.benef{padding-block:56px 72px}
 .cepbox button{padding:11px 22px;border-radius:999px;border:1.5px solid var(--fundo);background:var(--amarelo);color:var(--tinta);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .cepbox button:disabled{opacity:.6;cursor:wait}
 .cepbox input:focus-visible,.cepbox button:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
+.geo-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--fundo);background:#fff;color:var(--tinta);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.geo-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cepbox .geo-btn{background:#fff;padding:9px 18px;font-size:13.5px}
+.cepbox .geo-btn:hover{background:#f7efe2}.geo-btn:disabled{opacity:.6;cursor:wait}
+.geo-btn:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
 .cepres{margin:0;font-size:13.5px;line-height:1.45;color:#5a4330}
 .cepres b{color:var(--tinta)}
 .lj.perto{outline:3px solid var(--amarelo);outline-offset:2px}
@@ -779,6 +784,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
           <input id="cepin" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Digite seu CEP" aria-label="Seu CEP">
           <button type="submit" data-id="cep-buscar">Buscar loja</button>
         </form>
+        <button type="button" class="geo-btn" id="geo-btn" data-id="cep-localizacao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Usar minha localização</button>
         <p class="cepres" id="cepres" role="status" aria-live="polite"></p>
       </div>
       <div class="lgrid">
@@ -1114,20 +1120,35 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
     })
     .then(function(){btn.disabled=false});
   });
-  // localização em tempo real (recurso nativo do navegador): pede a permissão ao abrir a página,
-  // acompanha a posição e marca a loja mais próxima. A coordenada não sai do navegador: só o nome da loja vai para o GA.
-  if('geolocation' in navigator && window.isSecureContext!==false){
+  // localização em tempo real (recurso nativo do navegador): só pede a permissão quando o cliente toca em
+  // "Usar minha localização"; se ele já tinha permitido antes, começa sozinho. A coordenada não sai do navegador:
+  // só o nome da loja vai para o GA.
+  var gb=document.getElementById('geo-btn'),geoOn=false;
+  function iniciaGeo(manual){
+    if(geoOn) return; geoOn=true;
     var primeira=true,ultima='';
+    if(manual){gb.disabled=true;res.textContent='Procurando a loja mais perto de você…'}
     navigator.geolocation.watchPosition(function(pos){
+      gb.disabled=false;
       var la=pos.coords.latitude,lo=pos.coords.longitude;
       lojas.forEach(function(l){l.el.classList.remove('perto');l.d=km(la,lo,l.lat,l.lng);l.el.classList.add('calc');l.dist.textContent=l.d<=40?l.d.toFixed(1).replace('.',',')+' km de você':''});
       var o=lojas.slice().sort(function(a,b){return a.d-b.d})[0];
       o.el.classList.add('perto');
       res.innerHTML='Pela sua localização, a loja mais próxima é a <b>'+o.nome+'</b>'+(o.d<=40?', a '+o.d.toFixed(1).replace('.',',')+' km em linha reta.':'.');
-      if(primeira){primeira=false;ev('geo_permitida',{});ev('geo_loja_sugerida',{loja:o.nome});if(o.d<=40&&pop.hidden)abrePop(o,'',false,'Pela sua localização')}
+      if(primeira){primeira=false;ev('geo_permitida',{origem:manual?'botao':'automatico'});ev('geo_loja_sugerida',{loja:o.nome});if(o.d<=40&&pop.hidden)abrePop(o,'',false,'Pela sua localização')}
       else if(o.nome!==ultima){ev('geo_loja_sugerida',{loja:o.nome,mudou:true})}
       ultima=o.nome;
-    },function(e){ev(e.code===1?'geo_negada':'geo_erro',{codigo:e.code})},{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+    },function(e){
+      geoOn=false;gb.disabled=false;ev(e.code===1?'geo_negada':'geo_erro',{codigo:e.code});
+      if(manual)res.textContent=e.code===1?'Não conseguimos usar sua localização. Libere nas configurações do navegador ou digite seu CEP.':'Não conseguimos achar sua localização agora. Tente de novo ou digite seu CEP.';
+    },{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+  }
+  if('geolocation' in navigator && window.isSecureContext!==false){
+    gb.hidden=false;
+    gb.addEventListener('click',function(){iniciaGeo(true)});
+    if(navigator.permissions&&navigator.permissions.query){
+      navigator.permissions.query({name:'geolocation'}).then(function(p){if(p.state==='granted')iniciaGeo(false)}).catch(function(){});
+    }
   }
 })();
 </script>
