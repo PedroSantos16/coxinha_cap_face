@@ -954,6 +954,23 @@ main>section.abertura{padding-top:0!important;gap:14px}
 /* celular: logo e chamada da abertura centralizados */
 @media (max-width:899.98px){.ab-txt .ab-logo,.ab-txt .ab-eyebrow{align-self:center}.ab-txt .ab-eyebrow{text-align:center}}
 
+/* celular: lojas recolhidas (nome, zona e pedir); endereço, referência, horário e "Como chegar" ao tocar */
+.lj-mais{display:none}
+@media (max-width:899.98px){
+#lojas .lj{gap:8px;padding:16px 16px 6px}
+#lojas .lj:not(.aberta) .lj-end,#lojas .lj:not(.aberta) .lj-ref,#lojas .lj:not(.aberta) .lj-hor,#lojas .lj:not(.aberta) .lj-b.contorno{display:none}
+#lojas .lj h3{font-size:22px}
+#lojas .lj .lj-bs{margin-top:4px}
+#lojas .lj-mais{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:2px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#5a4330;cursor:pointer}
+#lojas .lj-mais svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+#lojas .lj.aberta .lj-mais svg{transform:rotate(180deg)}
+#lojas .lj-mais:focus-visible{outline:3px solid var(--fundo);outline-offset:2px;border-radius:10px}
+.cp-box .lj-mais{display:none!important}
+}
+
+/* botões das lojas: mesma altura (44 px) no computador e no celular */
+.lj-bs .lj-b{min-height:44px}
+
 </style>
 </head>
 <body>
@@ -1515,6 +1532,22 @@ main>section.abertura{padding-top:0!important;gap:14px}
   function fim(sim){if(window.cdhConsent)window.cdhConsent(sim);b.hidden=true;if(window.cdhEvento)window.cdhEvento('cookies_escolha',{aceitou:sim?'sim':'nao'})}
   document.getElementById('ck-sim').addEventListener('click',function(){fim(true)});
   document.getElementById('ck-nao').addEventListener('click',function(){fim(false)});
+})();
+</script>
+<script>
+/* lojas recolhidas no celular */
+(function(){
+  var ls=document.querySelectorAll('#lojas .lj');
+  ls.forEach(function(l){
+    var b=document.createElement('button');b.type='button';b.className='lj-mais';b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span>Ver endereço e como chegar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.addEventListener('click',function(){
+      var v=!l.classList.contains('aberta');l.classList.toggle('aberta',v);b.setAttribute('aria-expanded',v?'true':'false');
+      b.firstChild.textContent=v?'Ocultar endereço':'Ver endereço e como chegar';
+      if(v&&window.cdhEvento)window.cdhEvento('loja_detalhes',{loja:(l.querySelector('h3')||{}).textContent||''});
+    });
+    l.appendChild(b);
+  });
 })();
 </script>
 </body>
