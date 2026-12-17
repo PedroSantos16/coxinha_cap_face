@@ -653,15 +653,16 @@ main>section.benef{padding-block:56px 72px}
 .cepbox{background:#fff;border-radius:18px;padding:18px 20px;margin:0 0 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(28,16,10,.04)}
 .cepbox h3{margin:0;font-size:17px;font-weight:800;color:var(--tinta)}
 .cepbox form{display:flex;gap:10px;flex-wrap:wrap}
-.cepbox input{flex:1 1 180px;min-width:0;padding:11px 16px;border-radius:999px;border:1.5px solid var(--fundo);font:inherit;font-size:15px;color:var(--tinta);background:#fff}
-.cepbox button{padding:11px 22px;border-radius:999px;border:1.5px solid var(--fundo);background:var(--amarelo);color:var(--tinta);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.cepbox input{flex:1 1 180px;min-width:0;min-height:44px;padding:11px 16px;border-radius:999px;border:1.5px solid var(--fundo);font:inherit;font-size:15px;color:var(--tinta);background:#fff}
+.cepbox button{min-height:44px;padding:11px 22px;border-radius:999px;border:1.5px solid var(--fundo);background:var(--amarelo);color:var(--tinta);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .cepbox button:disabled{opacity:.6;cursor:wait}
 .cepbox input:focus-visible,.cepbox button:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
 .geo-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--fundo);background:#fff;color:var(--tinta);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .geo-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cepbox .geo-btn{background:#fff;padding:9px 18px;font-size:13.5px}
+.cepbox .geo-btn{background:#fff;padding:9px 18px;font-size:13.5px;min-height:44px}
 .cepbox .geo-btn:hover{background:#f7efe2}.geo-btn:disabled{opacity:.6;cursor:wait}
 .geo-btn:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
+.cepbox input::placeholder{color:#7a6350;opacity:1}
 .cepres{margin:0;font-size:13.5px;line-height:1.45;color:#5a4330}
 .cepres b{color:var(--tinta)}
 .lj.perto{outline:3px solid var(--amarelo);outline-offset:2px}
