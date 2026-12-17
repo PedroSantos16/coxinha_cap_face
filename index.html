@@ -732,7 +732,6 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado a:nth-child(2){transition-delay:.08s,.08s,0s,0s}
   .nav-lado a:nth-child(3){transition-delay:.16s,.16s,0s,0s}
   .nav-lado a:nth-child(4){transition-delay:.24s,.24s,0s,0s}
-  .zap-fixo{display:none}
   .nav-lado.on a{opacity:1;transform:none}
   .nav-lado svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--amarelo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .nav-lado span{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s ease,margin .3s ease}
@@ -741,6 +740,8 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 }
 @media (min-width:900px) and (hover:hover) and (pointer:fine){.topo{display:none}}
+/* sem botão flutuante do WhatsApp em nenhuma tela (pedido do Pedro, 16/12) */
+.zap-fixo{display:none!important}
 @media (prefers-reduced-motion:reduce){.nav-lado a{transition:opacity .01s!important;transform:none!important}}
 
 .zap-aviso{position:fixed;inset:0;z-index:62;display:grid;place-items:center;padding:16px;background:rgba(20,10,5,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
