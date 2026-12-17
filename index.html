@@ -929,6 +929,28 @@ main>section.abertura{padding-top:0!important;gap:14px}
 .topo{display:none!important}
 @media (max-width:899.98px){main>section.abertura{padding-top:max(20px,env(safe-area-inset-top,0px))!important}}
 
+/* seletor de loja: Pedir agora / Site (delivery) e Balcão abrem um pop-up para achar a loja */
+.lp-form{display:flex;gap:8px;margin-top:4px}
+.lp-form input{flex:1;min-width:0;min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--fundo);font:inherit;font-size:16px;color:var(--tinta);background:#fff}
+.lp-form input::placeholder{color:#7a6350;opacity:1}
+.lp-form button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--fundo);background:var(--amarelo);color:var(--tinta);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+.lp-form button:disabled,.lp-geo:disabled{opacity:.6;cursor:wait}
+.lp-geo{margin-top:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--fundo);background:#fff;color:var(--tinta);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.lp-geo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-msg{margin:8px 0 0;min-height:1em;font-size:13.5px;color:#5a4330}
+.lp-ou{margin:14px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a6350}
+.lp-lista{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lp-lista button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid #e3cfa8;background:#fff;color:var(--tinta);font:inherit;text-align:left;cursor:pointer}
+.lp-lista button b{font-size:15px}.lp-lista button small{font-size:12px;color:#7a6350}
+.lp-lista button:hover{border-color:var(--amarelo)}
+.lp-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px;padding:20px;border-radius:18px;background:#fff;box-shadow:0 6px 24px rgba(28,16,10,.12)}
+.lp-card>b{font-size:24px;font-weight:800;color:var(--tinta)}
+.lp-card>small{font-size:13.5px;color:#5a4330}
+.lp-acoes{display:grid;gap:8px;width:100%;margin-top:8px}
+.lp-acoes button{min-height:50px;border-radius:999px;border:1.5px solid var(--fundo);font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:var(--tinta)}
+.lp-acoes .lp-pri{background:var(--amarelo)}.lp-acoes .lp-sec{background:#fff}
+.lp-form button:focus-visible,.lp-geo:focus-visible,.lp-lista button:focus-visible,.lp-acoes button:focus-visible,.lp-form input:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
+@media (max-width:380px){.lp-lista{grid-template-columns:1fr}}
 /* celular: logo e chamada da abertura centralizados */
 @media (max-width:899.98px){.ab-txt .ab-logo,.ab-txt .ab-eyebrow{align-self:center}.ab-txt .ab-eyebrow{text-align:center}}
 
@@ -960,10 +982,10 @@ main>section.abertura{padding-top:0!important;gap:14px}
     <div class="ab-canais">
       <h2>Peça pelo canal que preferir</h2>
       <div class="ab-cards">
-        <a class="ab-card" href="#lojas"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.52a9 9 0 1 0 -8.451 8.463"/><path d="M3.6 9h16.8"/><path d="M3.6 15h10.9"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a16.996 16.996 0 0 1 2.391 11.512"/><path d="M19 22v-6"/><path d="M22 19l-3 -3l-3 3"/></svg></i><b>Site</b><small>Peça online no nosso e-commerce e acumule pontos de fidelidade.</small></a>
-        <a class="ab-card" href="#lojas"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h9.673"/><path d="M3 7v1a3 3 0 0 0 6 0v-1"/><path d="M9 8a3 3 0 0 0 6 0v-1"/><path d="M15 8a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4"/><path d="M5 21l0 -10.15"/><path d="M19 11v-.15"/><path d="M9 21v-4c0 -1.105 .895 -2 2 -2h1.673h.327"/><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879"/><path d="M19 18v.01"/></svg></i><b>Balcão</b><small>Compre no balcão da nossa loja mais próxima de você.</small></a>
-        <a class="ab-card" data-id="whatsapp" href="https://wa.me/5511977253840?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><i class="i-zap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></i><b>WhatsApp</b><small>Fale com a nossa central de atendimento e faça o seu pedido.</small></a>
-        <a class="ab-card" data-id="telefone" href="tel:08008007805"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg></i><b>Telefone</b><small>Prefere ligar? Fale com a nossa central de atendimento:<br><span class="tel-num">0800 800 7805</span>.</small></a>
+        <a class="ab-card" href="#lojas" data-modo="delivery"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.52a9 9 0 1 0 -8.451 8.463"/><path d="M3.6 9h16.8"/><path d="M3.6 15h10.9"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a16.996 16.996 0 0 1 2.391 11.512"/><path d="M19 22v-6"/><path d="M22 19l-3 -3l-3 3"/></svg></i><b>Site</b><span class="ab-sub" aria-hidden="true">Peça online</span><small>Peça online e acumule pontos de fidelidade.</small></a>
+        <a class="ab-card" href="#lojas" data-modo="balcao"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h9.673"/><path d="M3 7v1a3 3 0 0 0 6 0v-1"/><path d="M9 8a3 3 0 0 0 6 0v-1"/><path d="M15 8a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4"/><path d="M5 21l0 -10.15"/><path d="M19 11v-.15"/><path d="M9 21v-4c0 -1.105 .895 -2 2 -2h1.673h.327"/><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879"/><path d="M19 18v.01"/></svg></i><b>Balcão</b><span class="ab-sub" aria-hidden="true">Compre na loja</span><small>Compre no balcão da loja mais perto de você.</small></a>
+        <a class="ab-card" data-id="whatsapp" href="#whatsapp" data-zap-opcoes aria-haspopup="dialog"><i class="i-zap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></i><b>WhatsApp</b><span class="ab-sub" aria-hidden="true">Fale conosco</span><small>Fale com a nossa central e faça seu pedido.</small></a>
+        <a class="ab-card" data-id="telefone" href="tel:08008007805"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg></i><b>Telefone</b><span class="ab-sub" aria-hidden="true">0800 800 7805</span><small>Prefere ligar? Ligue para:<br><span class="tel-num">0800 800 7805</span></small></a>
       </div>
     </div>
   </section>
@@ -1281,6 +1303,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
     // menus: ícones da lateral (computador), menu do topo/hambúrguer (celular)
     var mn=a.closest('#nav-lado,#menu-topo');if(mn)evento('click_menu',{item:norm(a.textContent)||h.replace('#',''),local:mn.id==='nav-lado'?'lateral':(innerWidth<700?'menu_celular':'topo')});
     else if(h.charAt(0)==='#'&&!cc)evento('click_link_interno',{destino:h.slice(1)||'topo',texto:norm(a.textContent).slice(0,40),secao:secao(a)});
+    if(a.hasAttribute('data-modo')||a.hasAttribute('data-zap-opcoes')){e.preventDefault();return}
     if(h.charAt(0)==='#'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){var alvoId=h.slice(1),dest=alvoId?document.getElementById(alvoId):null;e.preventDefault();if(dest)dest.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});return}
     var loja=a.closest('.lj'),nome=loja?loja.querySelector('h3').textContent:'';
     if(/cardapioweb\.com/.test(h)) evento('click_pedido',{tipo:/^https:\/\/balcao\./.test(h)?'balcao':'delivery',loja:nome,secao:secao(a)});
@@ -1307,6 +1330,9 @@ main>section.abertura{padding-top:0!important;gap:14px}
   ir(0);iniciar();
 })();
 </script>
+<div class="cep-pop lp-pop" id="lp-pop" hidden role="dialog" aria-modal="true" aria-labelledby="lp-t"><div class="cp-box"><button type="button" class="cp-x" id="lp-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="kicker" id="lp-k"></p><h2 id="lp-t">Qual loja fica mais perto de você?</h2><p class="cp-sub" id="lp-sub"></p>
+<div id="lp-busca"><form class="lp-form" id="lp-form" novalidate><input id="lp-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Digite seu CEP" aria-label="Seu CEP"><button type="submit" data-id="seletor-cep">Buscar</button></form><button type="button" class="lp-geo" id="lp-geo" data-id="seletor-localizacao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Usar minha localização</button><p class="lp-msg" id="lp-msg" role="status" aria-live="polite"></p><p class="lp-ou">Ou escolha a loja:</p><div class="lp-lista" id="lp-lista"></div></div>
+<div id="lp-res" hidden><div class="lp-card"><span class="lj-st" id="lp-zona"></span><b id="lp-nome"></b><small id="lp-dist"></small><div class="lp-acoes" id="lp-acoes"></div></div><button type="button" class="cp-outro" id="lp-outra">Escolher outra loja</button></div></div></div>
 <div class="cep-pop" id="cep-pop" hidden role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="cp-box"><button type="button" class="cp-x" id="cp-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="kicker" id="cp-k"></p><h2 id="cp-t"></h2><p class="cp-sub">Peça pelo delivery ou compre direto no balcão.</p><div id="cp-card"></div><p class="cp-aprox" id="cp-aprox" hidden></p><button type="button" class="cp-outro" id="cp-outro">Buscar outro CEP</button></div></div>
 <script>
 (function(){
@@ -1424,6 +1450,51 @@ main>section.abertura{padding-top:0!important;gap:14px}
     if(navigator.permissions&&navigator.permissions.query){
       navigator.permissions.query({name:'geolocation'}).then(function(p){if(p.state==='granted')iniciaGeo(false)}).catch(function(){});
     }
+  }
+
+  // seletor de loja: Pedir agora e Site abrem o pop-up no modo delivery; Balcão no modo balcão
+  var lp=document.getElementById('lp-pop');
+  if(lp){
+    var lpK=document.getElementById('lp-k'),lpSub=document.getElementById('lp-sub'),lpBusca=document.getElementById('lp-busca'),lpRes=document.getElementById('lp-res'),
+        lpF=document.getElementById('lp-form'),lpIn=document.getElementById('lp-cep'),lpBtn=lpF.querySelector('button'),lpGeo=document.getElementById('lp-geo'),lpMsg=document.getElementById('lp-msg'),
+        lpLista=document.getElementById('lp-lista'),lpAc=document.getElementById('lp-acoes'),modo='delivery',lpVolta=null;
+    var TXT={delivery:{k:'Pedir pelo site',sub:'Encontre a loja mais perto e faça o pedido online, com entrega na sua casa.'},balcao:{k:'Comprar no balcão',sub:'Encontre a loja mais perto para comprar e retirar no balcão.'}};
+    lojas.forEach(function(l){var b=document.createElement('button');b.type='button';b.innerHTML='<b></b><small></small>';b.firstChild.textContent=l.nome;b.lastChild.textContent=l.el.querySelector('.lj-st').textContent;b.addEventListener('click',function(){ev('seletor_loja_escolhida',{modo:modo,loja:l.nome,origem:'lista'});mostra(l,null,true)});lpLista.appendChild(b)});
+    function abreLp(m,orig,sabor){modo=m;lpVolta=orig||document.activeElement;lpK.textContent=sabor?'Pedir '+sabor:TXT[m].k;lpSub.textContent=TXT[m].sub;lpBusca.hidden=false;lpRes.hidden=true;lpMsg.textContent='';lp.hidden=false;document.documentElement.style.overflow='hidden';ev('seletor_aberto',sabor?{modo:m,sabor:sabor}:{modo:m});document.getElementById('lp-x').focus({preventScroll:true})}
+    function fechaLp(){lp.hidden=true;document.documentElement.style.overflow='';if(lpVolta&&lpVolta.focus)lpVolta.focus({preventScroll:true})}
+    function mostra(l,km,daLista){
+      document.getElementById('lp-zona').textContent=l.el.querySelector('.lj-st').textContent;
+      document.getElementById('lp-nome').textContent=l.nome;
+      document.getElementById('lp-dist').textContent=km!=null&&km<=40?'A '+km.toFixed(1).replace('.',',')+' km de você, em linha reta.':(l.el.querySelector('.lj-hor')||{}).textContent||'';
+      lpAc.innerHTML='';
+      function bt(txt,cls,sel){var b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.addEventListener('click',function(){var a=l.el.querySelector(sel);fechaLp();if(a)a.click()});lpAc.appendChild(b)}
+      if(modo==='delivery'){bt('Pedir no delivery da '+l.nome,'lp-pri','a[data-id^="delivery-"]')}
+      else{bt('Comprar no balcão da '+l.nome,'lp-pri','a[data-id^="balcao-"]');bt('Como chegar','lp-sec','a[data-id^="mapa-"]')}
+      lpBusca.hidden=true;lpRes.hidden=false;lpAc.firstChild.focus({preventScroll:true});
+      // loja mais próxima indicada (CEP ou localização): confetes, como no quadro do CEP
+      if(!daLista)confete(lpRes.querySelector('.lp-card'));
+    }
+    function maisPerto(la,lo){var o=null,d=1e9;lojas.forEach(function(l){var x=km(la,lo,l.lat,l.lng);if(x<d){d=x;o=l}});return {l:o,d:d}}
+    lpIn.addEventListener('input',function(){var v=lpIn.value.replace(/\D/g,'').slice(0,8);lpIn.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v});
+    lpF.addEventListener('submit',function(e){
+      e.preventDefault();var cep=lpIn.value.replace(/\D/g,'');
+      if(cep.length!==8||/^(\d)\1{7}$/.test(cep)){lpMsg.textContent='CEP inválido. Confira os 8 números.';return}
+      lpBtn.disabled=true;lpMsg.textContent='Buscando…';ev('seletor_busca_cep',{modo:modo,regiao_cep:cep.slice(0,5)});
+      coords(cep).then(function(p){var r=maisPerto(p.lat,p.lng);ev('seletor_loja_escolhida',{modo:modo,loja:r.l.nome,origem:'cep'});mostra(r.l,r.d)})
+      .catch(function(err){var o=err!=='nao-achado'&&/^0[1-5]|^08/.test(cep)&&porFaixa(cep);if(o){ev('seletor_loja_escolhida',{modo:modo,loja:o.nome,origem:'faixa_cep'});mostra(o,null)}else lpMsg.textContent=err==='nao-achado'?'Não encontramos esse CEP. Confira os números ou escolha uma loja abaixo.':'Não conseguimos buscar agora. Escolha uma loja abaixo.'})
+      .then(function(){lpBtn.disabled=false});
+    });
+    if('geolocation' in navigator && window.isSecureContext!==false){
+      lpGeo.hidden=false;
+      lpGeo.addEventListener('click',function(){lpGeo.disabled=true;lpMsg.textContent='Procurando a loja mais perto de você…';
+        navigator.geolocation.getCurrentPosition(function(pos){lpGeo.disabled=false;var r=maisPerto(pos.coords.latitude,pos.coords.longitude);ev('geo_permitida',{origem:'seletor'});ev('seletor_loja_escolhida',{modo:modo,loja:r.l.nome,origem:'localizacao'});mostra(r.l,r.d)},
+          function(e){lpGeo.disabled=false;ev(e.code===1?'geo_negada':'geo_erro',{codigo:e.code,origem:'seletor'});lpMsg.textContent=e.code===1?'Não conseguimos usar sua localização. Digite seu CEP ou escolha uma loja abaixo.':'Não achamos sua localização agora. Digite seu CEP ou escolha uma loja abaixo.'},
+          {enableHighAccuracy:true,maximumAge:60000,timeout:15000})});
+    }
+    document.getElementById('lp-x').addEventListener('click',function(){ev('seletor_fechado',{modo:modo});fechaLp()});
+    document.getElementById('lp-outra').addEventListener('click',function(){lpBusca.hidden=false;lpRes.hidden=true;lpMsg.textContent='';lpIn.focus({preventScroll:true})});
+    lp.addEventListener('click',function(e){if(e.target===lp){ev('seletor_fechado',{modo:modo});fechaLp()}});
+    document.addEventListener('keydown',function(e){if(!lp.hidden&&e.key==='Escape'){e.preventDefault();fechaLp()}});
   }
 })();
 </script>
