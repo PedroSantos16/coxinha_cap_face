@@ -978,6 +978,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
 #horario .h-linha{justify-content:center;margin:0!important;gap:10px 14px}
 #horario .h-linha h2{font-size:22px!important;line-height:1.2}
 @media (min-width:700px){#horario .h-linha h2{font-size:28px!important}#horario .st-loja{margin-left:0}}
+/* botões de pedido nos cards de Porções e Combos (abrem o seletor de loja, modo delivery) */.qcard>div{flex:1}.q-pedir{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--amarelo);color:#1E0E08!important;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.qcard>div p+.q-pedir{margin-top:12px}.q-pedir svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media (max-width:599.98px){.q-pedir{align-self:stretch;justify-content:center}}
 </style>
 </head>
 <body>
@@ -1070,11 +1071,11 @@ main>section.abertura{padding-top:0!important;gap:14px}
     <div class="cx qgrid">
       <article class="qcard porcoes">
         <img src="img/porcoes.jpg" alt="Porção de bolinhas de queijo da Coxinha da Hora, uma delas aberta com o queijo derretido" loading="lazy" width="792" height="568">
-        <div><span class="kicker">Porções</span><h2>O melhor custo-benefício com os sabores do seu jeito.</h2><p>Salgados e churros a partir de 20 unidades, até o tamanho da sua necessidade.</p></div>
+        <div><span class="kicker">Porções</span><h2>O melhor custo-benefício com os sabores do seu jeito.</h2><p>Salgados e churros a partir de 20 unidades, até o tamanho da sua necessidade.</p><a class="q-pedir" href="#lojas" data-modo="delivery" data-id="pedir-porcoes">Pedir porções<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
       <article class="qcard combos">
         <img src="img/combos.jpg" alt="Combo da Coxinha da Hora com cesta de salgados, mini churros, molhos e refrigerante" loading="lazy" width="792" height="568">
-        <div><span class="kicker">Combos</span><h2>A solução completa com salgados, churros e refrigerante.</h2><p>Tamanhos para você, amigos ou para sua festa.</p></div>
+        <div><span class="kicker">Combos</span><h2>A solução completa com salgados, churros e refrigerante.</h2><p>Tamanhos para você, amigos ou para sua festa.</p><a class="q-pedir" href="#lojas" data-modo="delivery" data-id="pedir-combos">Pedir combo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
       <div class="qbox">
         <p class="kicker" style="color:var(--vermelho);margin:0">Qualidade</p>
