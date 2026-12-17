@@ -524,6 +524,7 @@ main>section.abertura{gap:20px}
 .ab-card i svg{width:22px;height:22px;fill:none;stroke:#1E0E08;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ab-card b{font-size:17px;font-weight:800}
 .ab-card small{font-size:13.5px;line-height:1.45;color:var(--suave)}
+.ab-card .ab-sub{display:none}
 @media (max-width:899.98px){
   .ab-grid{grid-template-columns:1fr;gap:20px}
   .ab-foto{justify-self:center;width:min(100%,300px);order:2}
@@ -738,8 +739,8 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado a:hover,.nav-lado a:focus-visible{background:#6b6560;border-color:#6b6560}
   .nav-lado a:hover span,.nav-lado a:focus-visible span{max-width:120px;opacity:1;margin-right:9px}
   .nav-lado a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .topo{display:none}
 }
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.topo{display:none}}
 @media (prefers-reduced-motion:reduce){.nav-lado a{transition:opacity .01s!important;transform:none!important}}
 
 .zap-aviso{position:fixed;inset:0;z-index:62;display:grid;place-items:center;padding:16px;background:rgba(20,10,5,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -864,7 +865,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 /* logo em selo no canto da foto (só no computador) */
 .logo-selo{display:none}@media (min-width:900px) and (hover:hover) and (pointer:fine){.ab-foto{overflow:visible}.ab-slides{border-radius:23px;overflow:hidden}.ab-foto{width:min(100%,405px)}.ab-slides{aspect-ratio:405/345;max-height:none}.logo-selo{position:absolute;z-index:3;top:-88px;left:-95px;width:150px;height:150px;border-radius:50%;background:#fff1db;border:3px solid var(--amarelo);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 10px 26px rgba(0,0,0,.4)}.logo-selo img{width:116px;height:auto}}
 /* logo acima dos textos da abertura (só no computador; no celular o logo já está no cabeçalho) */
-.ab-logo{display:none}
+.ab-logo{display:block;width:130px;height:auto;margin-bottom:4px}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){.ab-logo{display:block;width:200px;height:auto;margin-bottom:6px}}
 @media (min-width:900px) and (hover:hover) and (pointer:fine) and (max-height:820px){.ab-logo{width:150px;margin-bottom:0}}
 /* respiro na abertura (computador) */
@@ -884,6 +885,43 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
 @media (min-width:600px),(max-width:420px){.bcard{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center;align-content:center;padding:16px 18px}.bcard i{grid-column:1;grid-row:1 / span 2;margin:0;align-self:center}.bcard b{grid-column:2;grid-row:1;align-self:end;margin:0;line-height:1.2}.bcard span{grid-column:2;grid-row:2;align-self:start}}
 /* contraste mais suave sobre o fundo escuro */
 .link,.btn-aval,.menu a,.ab-card,.benef,.sab,.qcard,.rodape2,.rodape2 .contatos a,.hcard,.nav-lado a{color:#efe4d6}
+
+/* primeira tela do celular: botão de pedido, canais compactos e aviso de cookies menor */
+.ab-pedir,.ck-curto{display:none}
+@media (max-width:899.98px){
+main>section.abertura{min-height:0!important}
+.ab-lead-mais{display:none}
+.ab-txt{gap:12px}
+.ab-pedir{order:3;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:0;border-radius:999px;background:var(--amarelo);color:var(--tinta);font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(242,185,40,.25)}
+.ab-pedir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ab-pedir:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ab-grid{gap:16px}
+.ab-slides{aspect-ratio:16/9;max-height:27vh}
+main>section.abertura{padding-top:0!important;gap:14px}
+.ab-canais h2{font-size:15px;margin-bottom:12px;text-align:center}
+.ab-cards{grid-template-columns:1fr 1fr;gap:10px}
+.ab-card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:1px;align-items:center;align-content:center;padding:10px 12px;min-height:60px;border-radius:14px;text-align:left}
+.ab-card i{grid-column:1;grid-row:1 / span 2;width:36px;height:36px;margin:0;border-radius:10px}
+.ab-card i svg{width:20px;height:20px}
+.ab-card b{grid-column:2;grid-row:1;align-self:end;font-size:15px;line-height:1.15}
+.ab-card small{display:none}
+.ab-card .ab-sub{display:block;grid-column:2;grid-row:2;align-self:start;font-size:12.5px;line-height:1.3;color:#cdbba6}
+/* celular: sem o card Site ("Pedir agora" já abre o mesmo seletor); Balcão na linha inteira */
+.ab-card[data-modo="delivery"]{display:none}
+.ab-card[data-modo="balcao"]{grid-column:1 / -1}
+@media (max-width:380px){.ab-cards{gap:8px}.ab-card{padding:10px 8px;column-gap:8px}.ab-card i{width:30px;height:30px;border-radius:9px}.ab-card i svg{width:17px;height:17px}.ab-card b{font-size:14px}.ab-card .ab-sub{font-size:11.5px;white-space:nowrap;letter-spacing:-.01em}.ab-cards{gap:6px}}
+.cookies{padding:12px 14px;gap:10px;border-radius:16px}
+.ck-longo{display:none}.ck-curto{display:inline}
+.cookies button{padding:8px 14px;font-size:13.5px}
+}
+@media (max-width:600px){.cookies{flex-direction:row;align-items:center;font-size:13px}.cookies .ck-btns button{flex:none}}
+/* sem cabeçalho também no celular e tablet: o logo passa para o topo da abertura */
+.topo{display:none!important}
+@media (max-width:899.98px){main>section.abertura{padding-top:max(20px,env(safe-area-inset-top,0px))!important}}
+
+/* celular: logo e chamada da abertura centralizados */
+@media (max-width:899.98px){.ab-txt .ab-logo,.ab-txt .ab-eyebrow{align-self:center}.ab-txt .ab-eyebrow{text-align:center}}
+
 </style>
 </head>
 <body>
@@ -904,9 +942,10 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
         <img class="ab-logo" src="img/logo.png" alt="Coxinha da Hora" width="420" height="246">
         <p class="ab-eyebrow">Fritos na hora · Massa leve · Muito recheio</p>
         <h1>Crocante por fora, <span>cremoso por dentro.</span></h1>
-        <p class="ab-lead">Salgados fresquinhos, fritos na hora. Abertos todos os dias até as 22h30. Temos lojas em todas as regiões de São Paulo.</p>
+        <p class="ab-lead">Salgados fresquinhos, fritos na hora.<span class="ab-lead-mais"> Temos lojas em todas as regiões de São Paulo.</span></p>
       </div>
       <div class="ab-foto"><div class="ab-slides" id="ab-slides"><picture><source media="(min-width:900px)" srcset="img/hero-vertical.jpg"><img class="on" src="img/hero.jpg" alt="Tábuas de madeira com os salgados da Coxinha da Hora" width="1200" height="630" fetchpriority="high"></picture><img src="img/coxinha-frango.jpg" alt="Coxinha de Frango" loading="lazy" style="object-position:50% 40%"><img src="img/bolinha-queijo.jpg" alt="Bolinha de Queijo" loading="lazy" style="object-position:45% 55%"><img src="img/mini-churros.jpg" alt="Mini Churros" loading="lazy" style="object-position:60% 55%"><img src="img/bauruzinho.jpg" alt="Bauruzinho" loading="lazy" style="object-position:55% 55%"><img src="img/calabresa-provolone.jpg" alt="Calabresa com Provolone" loading="lazy" style="object-position:55% 55%"><img src="img/bolinho-carne.jpg" alt="Bolinho de Carne" loading="lazy" style="object-position:55% 60%"><img src="img/maravilha-milho.jpg" alt="Maravilha de Milho" loading="lazy" style="object-position:55% 60%"><img src="img/bacalhau.jpg" alt="Bacalhau Tradicional" loading="lazy" style="object-position:50% 55%"><img src="img/kibe.jpg" alt="Kibe Especial" loading="lazy" style="object-position:50% 60%"><img src="img/tres-queijos.jpg" alt="Três Queijos" loading="lazy" style="object-position:50% 55%"><img src="img/combos-churros.jpg" alt="Combos e porções da Coxinha da Hora" loading="lazy" style="object-position:55% 60%"></div><div class="ab-dots" id="ab-dots" aria-label="Fotos dos produtos"></div><span>Foto real do nosso produto</span></div>
+      <a class="ab-pedir" href="#lojas" data-id="pedir-agora" data-modo="delivery">Pedir agora<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="ab-canais">
       <h2>Peça pelo canal que preferir</h2>
@@ -1387,7 +1426,7 @@ body > main:nth-child(2) > section:nth-child(6) > div:nth-child(1) > div:nth-chi
   atualiza();setInterval(atualiza,30000);
 })();
 </script>
-<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden><p>Usamos cookies para entender como o site é usado e melhorar a sua experiência. Você escolhe se aceita.</p><div class="ck-btns"><button type="button" class="ck-nao" id="ck-nao">Recusar</button><button type="button" class="ck-sim" id="ck-sim">Aceitar</button></div></div>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden><p><span class="ck-longo">Usamos cookies para entender como o site é usado e melhorar a sua experiência. Você escolhe se aceita.</span><span class="ck-curto">Usamos cookies para medir o uso do site.</span></p><div class="ck-btns"><button type="button" class="ck-nao" id="ck-nao">Recusar</button><button type="button" class="ck-sim" id="ck-sim">Aceitar</button></div></div>
 <script>
 (function(){
   var b=document.getElementById('cookies');if(!b) return;var e=null;try{e=localStorage.getItem('cdh_cookies')}catch(x){}
