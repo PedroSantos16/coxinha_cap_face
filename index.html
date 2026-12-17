@@ -768,9 +768,6 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .za-btns button{flex:1 1 140px;justify-content:center;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .za-btns button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sab[data-sabor]{cursor:pointer}
-.sab[data-sabor] .fp{position:absolute;top:12px;right:12px;background:var(--amarelo);color:var(--tinta);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
-.sab[data-sabor]:hover .fp,.sab[data-sabor]:focus-visible .fp{opacity:1;transform:none}
-@media (hover:none){.sab[data-sabor] .fp{opacity:1;transform:none}}
 .sab[data-sabor]:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
 
 /* ajustes de layout feitos no editor (Pedro, 04/12): valem em tela larga; no celular o layout segue o original */
@@ -979,6 +976,17 @@ main>section.abertura{padding-top:0!important;gap:14px}
 #horario .h-linha h2{font-size:22px!important;line-height:1.2}
 @media (min-width:700px){#horario .h-linha h2{font-size:28px!important}#horario .st-loja{margin-left:0}}
 /* botões de pedido nos cards de Porções e Combos (abrem o seletor de loja, modo delivery) */.qcard>div{flex:1}.q-pedir{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--amarelo);color:#1E0E08!important;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.qcard>div p+.q-pedir{margin-top:12px}.q-pedir svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media (max-width:599.98px){.q-pedir{align-self:stretch;justify-content:center}}
+/* mais pedidos: ícone de clique do mouse branco, "clica" a cada 3 s (abre o seletor de loja) */
+.sab .sab-clique{position:absolute;right:10px;top:8px;z-index:1;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.sab .sab-clique svg{position:relative;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:sab-clica 3s ease-in-out infinite;transform-origin:50% 50%}
+.sab .sab-clique .seta{fill:rgba(255,255,255,.25)}
+.sab .sab-clique .raio{animation:sab-raio 3s ease-in-out infinite}
+.sab .sab-clique i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;opacity:0;animation:sab-onda 3s ease-out infinite}
+@keyframes sab-clica{0%,70%,100%{transform:translate(0,0) scale(1)}78%{transform:translate(-2px,-2px) scale(.82)}86%{transform:translate(0,0) scale(1.04)}92%{transform:scale(1)}}
+@keyframes sab-raio{0%,74%,100%{opacity:.35}80%,90%{opacity:1}}
+@keyframes sab-onda{0%,76%{transform:scale(.3);opacity:0}80%{opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sab .sab-clique svg,.sab .sab-clique .raio,.sab .sab-clique i{animation:none}.sab .sab-clique i{display:none}}
+
 </style>
 </head>
 <body>
@@ -1033,21 +1041,21 @@ main>section.abertura{padding-top:0!important;gap:14px}
 
       <h3>Os mais pedidos</h3>
       <div class="dest">
-        <figure class="sab" style="margin:0" data-sabor="Coxinha de Frango" tabindex="0" role="link" aria-label="Fazer pedido: Coxinha de Frango"><span class="tag">Mais pedido</span><img src="img/coxinha-frango.jpg" alt="Coxinha de Frango" loading="lazy" style="object-position:50% 40%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Coxinha de Frango</b><small>O clássico que todo mundo ama!</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Bolinha de Queijo" tabindex="0" role="link" aria-label="Fazer pedido: Bolinha de Queijo"><img src="img/bolinha-queijo.jpg" alt="Bolinha de Queijo" loading="lazy" style="object-position:45% 55%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Bolinha de Queijo</b><small>Queijo derretido em cada mordida.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Mini Churros" tabindex="0" role="link" aria-label="Fazer pedido: Mini Churros"><img src="img/mini-churros.jpg" alt="Mini Churros" loading="lazy" style="object-position:60% 55%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Mini Churros</b><small>Doce que completa seu pedido.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Coxinha de Frango" tabindex="0" role="link" aria-label="Fazer pedido: Coxinha de Frango"><span class="tag">Mais pedido</span><img src="img/coxinha-frango.jpg" alt="Coxinha de Frango" loading="lazy" style="object-position:50% 40%"><figcaption><b>Coxinha de Frango</b><small>O clássico que todo mundo ama!</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Bolinha de Queijo" tabindex="0" role="link" aria-label="Fazer pedido: Bolinha de Queijo"><img src="img/bolinha-queijo.jpg" alt="Bolinha de Queijo" loading="lazy" style="object-position:45% 55%"><figcaption><b>Bolinha de Queijo</b><small>Queijo derretido em cada mordida.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Mini Churros" tabindex="0" role="link" aria-label="Fazer pedido: Mini Churros"><img src="img/mini-churros.jpg" alt="Mini Churros" loading="lazy" style="object-position:60% 55%"><figcaption><b>Mini Churros</b><small>Doce que completa seu pedido.</small></figcaption></figure>
       </div>
 
       <h3>Sabores exclusivos</h3>
       <p class="h3sub">Mais 7 sabores para provar.</p>
       <div class="excl">
-        <figure class="sab" style="margin:0" data-sabor="Bauruzinho" tabindex="0" role="link" aria-label="Fazer pedido: Bauruzinho"><img src="img/bauruzinho.jpg" alt="Bauruzinho" loading="lazy" style="object-position:55% 55%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Bauruzinho</b><small>Presunto e queijo na medida certa.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Calabresa com Provolone" tabindex="0" role="link" aria-label="Fazer pedido: Calabresa com Provolone"><img src="img/calabresa-provolone.jpg" alt="Calabresa com Provolone" loading="lazy" style="object-position:55% 55%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Calabresa com Provolone</b><small>Calabresa defumada com provolone.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Bolinho de Carne" tabindex="0" role="link" aria-label="Fazer pedido: Bolinho de Carne"><img src="img/bolinho-carne.jpg" alt="Bolinho de Carne" loading="lazy" style="object-position:55% 60%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Bolinho de Carne</b><small>Sabor marcante e muito suculento.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Maravilha de Milho" tabindex="0" role="link" aria-label="Fazer pedido: Maravilha de Milho"><img src="img/maravilha-milho.jpg" alt="Maravilha de Milho" loading="lazy" style="object-position:55% 60%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Maravilha de Milho</b><small>Doce, cremosa e irresistível.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Bacalhau Tradicional" tabindex="0" role="link" aria-label="Fazer pedido: Bacalhau Tradicional"><img src="img/bacalhau.jpg" alt="Bacalhau Tradicional" loading="lazy" style="object-position:50% 55%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Bacalhau Tradicional</b><small>Receita tradicional com bacalhau de verdade.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Kibe Especial" tabindex="0" role="link" aria-label="Fazer pedido: Kibe Especial"><img src="img/kibe.jpg" alt="Kibe Especial" loading="lazy" style="object-position:50% 60%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Kibe Especial</b><small>Tempero especial e tradição em cada detalhe.</small></figcaption></figure>
-        <figure class="sab" style="margin:0" data-sabor="Três Queijos" tabindex="0" role="link" aria-label="Fazer pedido: Três Queijos"><img src="img/tres-queijos.jpg" alt="Três Queijos" loading="lazy" style="object-position:50% 55%"><span class="fp" aria-hidden="true">Fazer pedido</span><figcaption><b>Três Queijos</b><small>Uma explosão de queijos cremosos.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Bauruzinho" tabindex="0" role="link" aria-label="Fazer pedido: Bauruzinho"><img src="img/bauruzinho.jpg" alt="Bauruzinho" loading="lazy" style="object-position:55% 55%"><figcaption><b>Bauruzinho</b><small>Presunto e queijo na medida certa.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Calabresa com Provolone" tabindex="0" role="link" aria-label="Fazer pedido: Calabresa com Provolone"><img src="img/calabresa-provolone.jpg" alt="Calabresa com Provolone" loading="lazy" style="object-position:55% 55%"><figcaption><b>Calabresa com Provolone</b><small>Calabresa defumada com provolone.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Bolinho de Carne" tabindex="0" role="link" aria-label="Fazer pedido: Bolinho de Carne"><img src="img/bolinho-carne.jpg" alt="Bolinho de Carne" loading="lazy" style="object-position:55% 60%"><figcaption><b>Bolinho de Carne</b><small>Sabor marcante e muito suculento.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Maravilha de Milho" tabindex="0" role="link" aria-label="Fazer pedido: Maravilha de Milho"><img src="img/maravilha-milho.jpg" alt="Maravilha de Milho" loading="lazy" style="object-position:55% 60%"><figcaption><b>Maravilha de Milho</b><small>Doce, cremosa e irresistível.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Bacalhau Tradicional" tabindex="0" role="link" aria-label="Fazer pedido: Bacalhau Tradicional"><img src="img/bacalhau.jpg" alt="Bacalhau Tradicional" loading="lazy" style="object-position:50% 55%"><figcaption><b>Bacalhau Tradicional</b><small>Receita tradicional com bacalhau de verdade.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Kibe Especial" tabindex="0" role="link" aria-label="Fazer pedido: Kibe Especial"><img src="img/kibe.jpg" alt="Kibe Especial" loading="lazy" style="object-position:50% 60%"><figcaption><b>Kibe Especial</b><small>Tempero especial e tradição em cada detalhe.</small></figcaption></figure>
+        <figure class="sab" style="margin:0" data-sabor="Três Queijos" tabindex="0" role="link" aria-label="Fazer pedido: Três Queijos"><img src="img/tres-queijos.jpg" alt="Três Queijos" loading="lazy" style="object-position:50% 55%"><figcaption><b>Três Queijos</b><small>Uma explosão de queijos cremosos.</small></figcaption></figure>
       </div>
       <p class="garantia">Todas as fotos são reais dos nossos produtos. Não são feitas por IA nem montagem.</p>
     </div>
@@ -1320,7 +1328,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
     [].forEach.call(document.querySelectorAll('main>section[id]'),function(s){io.observe(s)})}
   document.addEventListener('click',function(e){
     var f=e.target.closest('figure[data-sabor]');
-    if(f){evento('click_fazer_pedido_foto',{sabor:f.getAttribute('data-sabor')});var l=document.getElementById('lojas');if(l)l.scrollIntoView({behavior:'smooth'});return}
+    if(f){evento('click_fazer_pedido_foto',{sabor:f.getAttribute('data-sabor')});return}
     var a=e.target.closest('a[href],a[data-href]'); if(!a||a.hasAttribute('data-sai')) return;
     var h=a.getAttribute('href')||a.getAttribute('data-href');
     // cards de canais da abertura (Site, Balcão, WhatsApp, Telefone)
@@ -1520,6 +1528,9 @@ main>section.abertura{padding-top:0!important;gap:14px}
     document.getElementById('lp-outra').addEventListener('click',function(){lpBusca.hidden=false;lpRes.hidden=true;lpMsg.textContent='';lpIn.focus({preventScroll:true})});
     lp.addEventListener('click',function(e){if(e.target===lp){ev('seletor_fechado',{modo:modo});fechaLp()}});
     document.addEventListener('keydown',function(e){if(!lp.hidden&&e.key==='Escape'){e.preventDefault();fechaLp()}});
+    document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('figure[data-sabor]');if(f){abreLp('delivery',f,f.getAttribute('data-sabor'));return}var a=e.target.closest&&e.target.closest('[data-modo]');if(!a)return;e.preventDefault();abreLp(a.getAttribute('data-modo'),a)});
+    /* mais pedidos: ícone de clique do mouse (branco) que "clica" a cada 3 s, como tutorial de jogo */
+    [].forEach.call(document.querySelectorAll('.dest figure[data-sabor]'),function(f){var i=document.createElement('span');i.className='sab-clique';i.setAttribute('aria-hidden','true');i.innerHTML='<i></i><svg viewBox="0 0 24 24"><path class="raio" d="M3 12h3M12 3v3M7.8 7.8 5.6 5.6M16.2 7.8l2.2-2.2M7.8 16.2l-2.2 2.2"/><path class="seta" d="M12 12l9 3-4 2-2 4-3-9z"/></svg>';f.appendChild(i)});
   }
 })();
 </script>
