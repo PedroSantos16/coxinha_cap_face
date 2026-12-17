@@ -972,6 +972,12 @@ main>section.abertura{padding-top:0!important;gap:14px}
 /* botões das lojas: mesma altura (44 px) no computador e no celular */
 .lj-bs .lj-b{min-height:44px}
 
+/* Horário em faixa fina: só "Aberto das 11h às 22h30." e o selo aberto/fechado, centralizados */
+#horario .kicker,#horario .sub{display:none!important}
+#horario{padding-block:22px!important;min-height:0!important}
+#horario .h-linha{justify-content:center;margin:0!important;gap:10px 14px}
+#horario .h-linha h2{font-size:22px!important;line-height:1.2}
+@media (min-width:700px){#horario .h-linha h2{font-size:28px!important}#horario .st-loja{margin-left:0}}
 </style>
 </head>
 <body>
