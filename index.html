@@ -987,6 +987,23 @@ main>section.abertura{padding-top:0!important;gap:14px}
 @keyframes sab-onda{0%,76%{transform:scale(.3);opacity:0}80%{opacity:.9}100%{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sab .sab-clique svg,.sab .sab-clique .raio,.sab .sab-clique i{animation:none}.sab .sab-clique i{display:none}}
 
+/* celular: sabores exclusivos numa faixa que desliza para o lado */
+.h3sub .desliza{display:none}
+@media (max-width:699.98px){
+.h3sub .desliza{display:inline}
+.excl{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:calc(50% - 50vw);padding:2px max(20px,calc(50vw - 50%)) 10px;scroll-padding-inline:max(20px,calc(50vw - 50%));scrollbar-width:none}
+.excl::-webkit-scrollbar{display:none}
+.excl .sab{flex:0 0 64%;min-height:240px;scroll-snap-align:start}}
+
+/* índice (bolinhas) da faixa de sabores exclusivos, só no celular */
+.excl-pontos{display:none}
+@media (max-width:699.98px){
+.excl-pontos{display:flex;justify-content:center;align-items:center;gap:0;margin-top:0}
+.excl-pontos button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.excl-pontos button::before{content:"";width:8px;height:8px;border-radius:999px;background:#d6c2a4;transition:width .25s ease,background .25s ease}
+.excl-pontos button[aria-current="true"]::before{width:22px;background:var(--fundo)}
+.excl-pontos button:focus-visible{outline:2px solid var(--fundo);outline-offset:1px;border-radius:999px}}
+
 </style>
 </head>
 <body>
@@ -1047,7 +1064,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
       </div>
 
       <h3>Sabores exclusivos</h3>
-      <p class="h3sub">Mais 7 sabores para provar.</p>
+      <p class="h3sub">Mais 7 sabores para provar.<span class="desliza"> Deslize para o lado →</span></p>
       <div class="excl">
         <figure class="sab" style="margin:0" data-sabor="Bauruzinho" tabindex="0" role="link" aria-label="Fazer pedido: Bauruzinho"><img src="img/bauruzinho.jpg" alt="Bauruzinho" loading="lazy" style="object-position:55% 55%"><figcaption><b>Bauruzinho</b><small>Presunto e queijo na medida certa.</small></figcaption></figure>
         <figure class="sab" style="margin:0" data-sabor="Calabresa com Provolone" tabindex="0" role="link" aria-label="Fazer pedido: Calabresa com Provolone"><img src="img/calabresa-provolone.jpg" alt="Calabresa com Provolone" loading="lazy" style="object-position:55% 55%"><figcaption><b>Calabresa com Provolone</b><small>Calabresa defumada com provolone.</small></figcaption></figure>
@@ -1567,6 +1584,24 @@ main>section.abertura{padding-top:0!important;gap:14px}
     });
     l.appendChild(b);
   });
+})();
+</script>
+<script>
+/* índice da faixa de sabores exclusivos: mostra em qual card está e leva ao card tocado */
+(function(){
+  var ex=document.querySelector('.excl');if(!ex)return;
+  var cs=[].slice.call(ex.querySelectorAll('.sab'));if(!cs.length)return;
+  var nav=document.createElement('div');nav.className='excl-pontos';nav.setAttribute('aria-label','Sabores exclusivos');
+  function pos(c){return c.getBoundingClientRect().left-ex.getBoundingClientRect().left+ex.scrollLeft}
+  var bs=cs.map(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver '+(c.getAttribute('data-sabor')||('sabor '+(i+1))));
+    b.addEventListener('click',function(){ex.scrollTo({left:pos(c)-pos(cs[0]),behavior:'smooth'})});nav.appendChild(b);return b});
+  ex.parentNode.insertBefore(nav,ex.nextSibling);
+  function marca(){var x=ex.scrollLeft+pos(cs[0])+4,a=0;
+    cs.forEach(function(c,i){if(pos(c)<=x)a=i});
+    if(ex.scrollLeft+ex.clientWidth>=ex.scrollWidth-4)a=cs.length-1;
+    bs.forEach(function(b,i){b.setAttribute('aria-current',i===a?'true':'false')})}
+  var t;ex.addEventListener('scroll',function(){cancelAnimationFrame(t);t=requestAnimationFrame(marca)},{passive:true});
+  addEventListener('resize',marca);marca();
 })();
 </script>
 </body>
