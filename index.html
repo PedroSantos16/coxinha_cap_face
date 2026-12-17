@@ -1016,6 +1016,39 @@ main>section.abertura{padding-top:0!important;gap:14px}
 .evento .ev-bt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:699.98px){.evento{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:14px}.evento .ev-bt{align-self:stretch;justify-content:center}.evento h3{font-size:20px}}
 
+/* card WhatsApp da abertura: pop-up com "Fazer um pedido" ou "Pedir orçamento para evento" */
+.zo-pop .cp-box{max-width:440px}
+.zo-ops{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.zo-op{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;border-radius:16px;text-decoration:none;color:var(--tinta);background:#fff;border:1.5px solid #e6d5bb;min-height:64px}
+.zo-op i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--amarelo)}
+.zo-op i svg{width:24px;height:24px;fill:none;stroke:#1E0E08;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.zo-op span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zo-op b{font-size:16px;font-weight:800;line-height:1.2}
+.zo-op small{font-size:13px;line-height:1.35;color:#5a4330}
+.zo-op .zo-seta{flex:none;width:20px;height:20px;fill:none;stroke:#7a6350;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.zo-pedido{border-color:#25D366;box-shadow:0 0 0 1px #25D366 inset}
+.zo-pedido i{background:#25D366}.zo-pedido i svg{stroke:#fff}
+.zo-evento{background:#fff;border-color:var(--amarelo);box-shadow:0 0 0 1px var(--amarelo) inset}
+.zo-evento{position:relative}
+.zo-evento::after{content:"";position:absolute;inset:-2px;border-radius:18px;pointer-events:none;box-shadow:0 0 0 0 rgba(242,185,40,.55);animation:zo-pulsa 3s ease-out infinite}
+@keyframes zo-pulsa{0%{box-shadow:0 0 0 0 rgba(242,185,40,.55)}70%{box-shadow:0 0 0 10px rgba(242,185,40,0)}100%{box-shadow:0 0 0 0 rgba(242,185,40,0)}}
+@media (prefers-reduced-motion:reduce){.zo-evento::after{animation:none}}
+.zo-op:hover{filter:brightness(.98)}
+.zo-op:focus-visible{outline:3px solid var(--fundo);outline-offset:2px}
+
+/* contagem do WhatsApp dentro do próprio pop-up de opções */
+.zo-conta{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.zo-conta[hidden]{display:none}
+.zo-conta p{margin:0;font-size:15px;line-height:1.5;color:#3a2410}
+.zo-conta p b{color:var(--tinta)}
+.zo-conta .za-bar{background:#e3cfa8}
+.zo-conta #zo-bar{transform-origin:left center;transform:scaleX(0)}
+.zo-conta #zo-abrir{animation:zo-surge .5s ease both}
+.zo-conta #zo-abrir.zo-esconde{display:none}
+@keyframes zo-surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zo-conta #zo-abrir{animation:none}}
+.zo-conta .btn-contorno{color:var(--tinta);border:1.5px solid var(--tinta);background:#fff}
+.zo-conta .za-btns button:focus-visible{outline:3px solid var(--fundo)}
 </style>
 </head>
 <body>
@@ -1128,7 +1161,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
     <div class="cx">
       <img src="img/logo.png" alt="Coxinha da Hora" width="420" height="246">
       <div><h2>Converse com a nossa equipe e faça o seu pedido pelo WhatsApp.</h2><p>Atendimento direto e rápido pela nossa central de atendimento, também pelo telefone 0800 800 7805.</p></div>
-      <div class="acoes"><a class="zbtn escuro" data-id="whatsapp" href="https://wa.me/5511977253840?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>Chamar no WhatsApp</a></div>
+      <div class="acoes"><a class="zbtn escuro" data-id="whatsapp" href="#whatsapp" data-zap-opcoes aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>Chamar no WhatsApp</a></div>
     </div>
   </section>
 
@@ -1209,8 +1242,8 @@ main>section.abertura{padding-top:0!important;gap:14px}
       <p class="legal">Todas as fotos deste site são fotos reais dos nossos produtos. Não são feitas por inteligência artificial nem montagens.<br>© 2026 Coxinha da Hora. Todos os direitos reservados.</p>
     </div>
   </footer>
-<nav class="nav-lado" id="nav-lado" aria-label="Atalhos da página"><a href="#horario" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Horários</span></a><a href="#sabores" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 3v18"/><path d="M20 15V3a5 5 0 0 0-5 5v6a1 1 0 0 0 1 1h4v6"/></svg><span>Sabores</span></a><a href="#lojas" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Lojas</span></a><a href="https://wa.me/5511977253840?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido." data-id="whatsapp" target="_blank" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg><span>WhatsApp</span></a></nav>
-<a class="zap-fixo" id="zap-fixo" data-id="whatsapp" href="https://wa.me/5511977253840?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Chamar no WhatsApp</a>
+<nav class="nav-lado" id="nav-lado" aria-label="Atalhos da página"><a href="#horario" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Horários</span></a><a href="#sabores" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 3v18"/><path d="M20 15V3a5 5 0 0 0-5 5v6a1 1 0 0 0 1 1h4v6"/></svg><span>Sabores</span></a><a href="#lojas" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Lojas</span></a><a href="#whatsapp" data-id="whatsapp" data-zap-opcoes aria-haspopup="dialog" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg><span>WhatsApp</span></a></nav>
+<a class="zap-fixo" id="zap-fixo" data-id="whatsapp" href="#whatsapp" data-zap-opcoes aria-haspopup="dialog" aria-label="Chamar no WhatsApp" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Chamar no WhatsApp</a>
 
 
 
@@ -1265,6 +1298,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest(ALVO+',a[data-href]');
     if(!a||a.hasAttribute('data-sai')||e.ctrlKey||e.metaKey||e.shiftKey||e.button>0) return;
+    if(a.closest('#zo-pop')) return;
     e.preventDefault();abre(a.getAttribute('href')||a.getAttribute('data-href'),a);
   },true);
   document.addEventListener('keydown',function(e){var a=e.target;if((e.key==='Enter'||e.key===' ')&&a&&a.matches&&a.matches('a[data-href]')){e.preventDefault();a.click()}});
@@ -1392,6 +1426,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
   ir(0);iniciar();
 })();
 </script>
+<div class="cep-pop zo-pop" id="zo-pop" hidden role="dialog" aria-modal="true" aria-labelledby="zo-t"><div class="cp-box"><button type="button" class="cp-x" id="zo-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="kicker">WhatsApp da central</p><h2 id="zo-t">Como podemos ajudar?</h2><div class="zo-conta" id="zo-conta" hidden><p id="zo-d"></p><div class="za-bar" id="zo-barw" aria-hidden="true"><span id="zo-bar"></span></div><div class="za-btns"><button type="button" class="btn-amarelo" id="zo-abrir">Abrir agora</button><button type="button" class="btn-contorno" id="zo-voltar">Voltar</button></div></div><div class="zo-ops"><a class="zo-op zo-pedido" data-id="whatsapp" data-opcao="pedido" href="https://wa.me/5511977253840?text=Ol%C3%A1%2C%20Coxinha%20da%20Hora%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%21" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></i><span><b>Fazer um pedido</b><small>Fale com a nossa central e peça agora.</small></span><svg class="zo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="zo-op zo-evento" data-id="orcamento-evento" data-opcao="orcamento" href="https://wa.me/5511977253840?text=Ol%C3%A1%2C%20Coxinha%20da%20Hora%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20salgados%20para%20um%20evento.%0A%0ATipo%20de%20evento%3A%0AData%20e%20hor%C3%A1rio%3A%0AN%C3%BAmero%20de%20pessoas%3A%0ABairro%20ou%20cidade%3A" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2M5 4v2M11.5 4L11 6M18 5h2M19 4v2M15 9l-1 1M18 13l2-.5M18 19h2M19 18v2M14 16.518l-6.518-6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579-4.39z"/></svg></i><span><b>Pedir orçamento para evento</b><small>Festas, reuniões e eventos da empresa.</small></span><svg class="zo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></div></div>
 <div class="cep-pop lp-pop" id="lp-pop" hidden role="dialog" aria-modal="true" aria-labelledby="lp-t"><div class="cp-box"><button type="button" class="cp-x" id="lp-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="kicker" id="lp-k"></p><h2 id="lp-t">Qual loja fica mais perto de você?</h2><p class="cp-sub" id="lp-sub"></p>
 <div id="lp-busca"><form class="lp-form" id="lp-form" novalidate><input id="lp-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Digite seu CEP" aria-label="Seu CEP"><button type="submit" data-id="seletor-cep">Buscar</button></form><button type="button" class="lp-geo" id="lp-geo" data-id="seletor-localizacao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Usar minha localização</button><p class="lp-msg" id="lp-msg" role="status" aria-live="polite"></p><p class="lp-ou">Ou escolha a loja:</p><div class="lp-lista" id="lp-lista"></div></div>
 <div id="lp-res" hidden><div class="lp-card"><span class="lj-st" id="lp-zona"></span><b id="lp-nome"></b><small id="lp-dist"></small><div class="lp-acoes" id="lp-acoes"></div></div><button type="button" class="cp-outro" id="lp-outra">Escolher outra loja</button></div></div></div>
@@ -1614,6 +1649,49 @@ main>section.abertura{padding-top:0!important;gap:14px}
     bs.forEach(function(b,i){b.setAttribute('aria-current',i===a?'true':'false')})}
   var t;ex.addEventListener('scroll',function(){cancelAnimationFrame(t);t=requestAnimationFrame(marca)},{passive:true});
   addEventListener('resize',marca);marca();
+})();
+</script>
+<script>
+/* todo botão de WhatsApp abre o pop-up de opções (pedido ou orçamento); o de eventos entra direto no orçamento */
+(function(){
+  var pop=document.getElementById('zo-pop');if(!pop)return;var volta=null;
+  function ev(n,d){if(window.cdhEvento)window.cdhEvento(n,d)}
+  function abre(o){volta=o;pop.hidden=false;document.documentElement.style.overflow='hidden';ev('whatsapp_opcoes_aberto',{});document.getElementById('zo-x').focus({preventScroll:true})}
+  function fecha(){pop.hidden=true;document.documentElement.style.overflow='';if(volta&&volta.focus)volta.focus({preventScroll:true})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-zap-opcoes]');if(a){e.preventDefault();abre(a);var q=a.getAttribute('data-zap-opcao'),o=q&&pop.querySelector('.zo-op[data-opcao="'+q+'"]');if(o)o.click()}});
+  document.getElementById('zo-x').addEventListener('click',function(){ev('whatsapp_opcoes_fechado',{});fecha()});
+  pop.addEventListener('click',function(e){if(e.target===pop){ev('whatsapp_opcoes_fechado',{});fecha()}});
+  document.addEventListener('keydown',function(e){if(!pop.hidden&&e.key==='Escape'){ev('whatsapp_opcoes_fechado',{});fecha()}});
+  var ops=pop.querySelector('.zo-ops'),conta=document.getElementById('zo-conta'),tt=document.getElementById('zo-t'),d=document.getElementById('zo-d'),bar=document.getElementById('zo-bar'),barw=document.getElementById('zo-barw'),
+      ab=document.getElementById('zo-abrir'),vt=document.getElementById('zo-voltar'),url='',op='',fim=0,t=null,raf=0;
+  var emQuadro=false;try{emQuadro=window.top!==window}catch(x){emQuadro=true}
+  // dentro de uma moldura (espelho), a página de fora abre qualquer link com href na hora: as opções ficam sem href e só a contagem abre o WhatsApp
+  if(emQuadro)[].forEach.call(pop.querySelectorAll('.zo-op[href]'),function(o){o.setAttribute('data-href',o.getAttribute('href'));o.removeAttribute('href');o.setAttribute('role','link');o.tabIndex=0;o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}})});
+  function para(){clearInterval(t);cancelAnimationFrame(raf);t=null}
+  function opcoes(){para();conta.hidden=true;ops.hidden=false;tt.textContent='Como podemos ajudar?'}
+  function anima(){var r=Math.max(0,(fim-Date.now())/5000);bar.style.transform='scaleX('+(1-r)+')';if(r>0)raf=requestAnimationFrame(anima)}
+  function ir(e){var modo=e&&e.type?'botao':'tempo';para();ev('aviso_confirmado',{destino:'whatsapp',opcao:op,modo:modo});
+    if(emQuadro){var l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.setAttribute('data-sai','1');document.body.appendChild(l);l.click();l.remove();
+      if(modo==='botao'){fecha();opcoes();return}
+      // sem toque, a moldura pode não abrir a aba: se a página não perder o foco em 1,2 s, pede o toque
+      var saiu=false,mk=function(){saiu=true};window.addEventListener('blur',mk);document.addEventListener('visibilitychange',mk);
+      setTimeout(function(){window.removeEventListener('blur',mk);document.removeEventListener('visibilitychange',mk);if(saiu){fecha();opcoes();return}
+        ev('aviso_bloqueado',{destino:'whatsapp',opcao:op});ab.focus({preventScroll:true})},1200);return}
+    var w=null;try{w=window.open(url,'_blank')}catch(x){}
+    if(w){try{w.opener=null}catch(x){}fecha();opcoes();return}
+    ev('aviso_bloqueado',{destino:'whatsapp',opcao:op});
+    ab.focus({preventScroll:true})}
+  function conta10(o){url=o.getAttribute('href')||o.getAttribute('data-href');op=o.getAttribute('data-opcao');
+    ev('whatsapp_opcao',{opcao:op});ev('aviso_aberto',{destino:'whatsapp',opcao:op});
+    ops.hidden=true;conta.hidden=false;barw.hidden=false;
+    tt.textContent='Estamos preparando a sua mensagem';
+    d.hidden=true;ab.classList.add('zo-esconde');
+    fim=Date.now()+5000;vt.focus({preventScroll:true});anima();
+    t=setInterval(function(){if(Date.now()>=fim){ab.classList.remove('zo-esconde');ir()}},250)}
+  [].forEach.call(pop.querySelectorAll('.zo-op'),function(o){o.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();conta10(o)})});
+  ab.addEventListener('click',ir);
+  vt.addEventListener('click',function(){if(t)ev('aviso_cancelado',{destino:'whatsapp',opcao:op,modo:'voltar',segundos_restantes:Math.max(0,Math.ceil((fim-Date.now())/1000))});opcoes()});
+  var fechaBase=fecha;fecha=function(){if(t)ev('aviso_cancelado',{destino:'whatsapp',opcao:op,modo:'fechar',segundos_restantes:Math.max(0,Math.ceil((fim-Date.now())/1000))});para();fechaBase();opcoes()};
 })();
 </script>
 </body>
