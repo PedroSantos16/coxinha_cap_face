@@ -1016,6 +1016,13 @@ main>section.abertura{padding-top:0!important;gap:14px}
 .evento .ev-bt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:699.98px){.evento{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:14px}.evento .ev-bt{align-self:stretch;justify-content:center}.evento h3{font-size:20px}}
 
+/* rodapé: ícones dos canais ao lado de cada contato */
+.rodape2 .contatos a{gap:10px}
+.rodape2 .contatos .ct-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--amarelo)}
+.rodape2 .contatos .ct-ic svg{width:16px;height:16px;fill:none;stroke:#1E0E08;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rodape2 .contatos .ct-ic.ct-zap{background:#25D366}.rodape2 .contatos .ct-ic.ct-zap svg{stroke:#fff}
+@media (min-width:900px) and (pointer:fine){.rodape2 .contatos{gap:8px}.rodape2 .contatos a{display:flex;align-items:center}}
+
 /* card WhatsApp da abertura: pop-up com "Fazer um pedido" ou "Pedir orçamento para evento" */
 .zo-pop .cp-box{max-width:440px}
 .zo-ops{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -1233,10 +1240,10 @@ main>section.abertura{padding-top:0!important;gap:14px}
       <div class="linha">
         <div><img src="img/logo.png" alt="Coxinha da Hora" width="420" height="246"><p>Salgados fritos na hora, crocantes por fora e cremosos por dentro. Temos lojas em todas as regiões de São Paulo.</p></div>
         <div class="contatos">
-          <a data-id="whatsapp" href="https://wa.me/5511977253840?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp (11) 97725-3840</a>
-          <a data-id="telefone" href="tel:08008007805">Telefone 0800 800 7805</a>
-          <a data-id="instagram" href="https://www.instagram.com/coxinhadahora" target="_blank" rel="noopener">Instagram @coxinhadahora</a>
-          <a href="#lojas">Nossas lojas</a>
+          <a data-id="whatsapp" href="#whatsapp" data-zap-opcoes aria-haspopup="dialog"><i class="ct-ic ct-zap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></i>WhatsApp (11) 97725-3840</a>
+          <a data-id="telefone" href="tel:08008007805"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg></i>Telefone 0800 800 7805</a>
+          <a data-id="instagram" href="https://www.instagram.com/coxinhadahora" target="_blank" rel="noopener"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg></i>Instagram @coxinhadahora</a>
+          <a href="#lojas"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>Nossas lojas</a>
         </div>
       </div>
       <p class="legal">Todas as fotos deste site são fotos reais dos nossos produtos. Não são feitas por inteligência artificial nem montagens.<br>© 2026 Coxinha da Hora. Todos os direitos reservados.</p>
