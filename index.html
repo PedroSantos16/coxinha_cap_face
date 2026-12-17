@@ -580,7 +580,7 @@ main>section.abertura{min-height:calc(100dvh - 80px)!important}
 .sab small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:#f1dfc8}
 .dest .sab:first-child b{font-size:24px}
 .dest .sab:first-child small{font-size:14px}
-.sab .tag{position:absolute;top:12px;left:12px;background:var(--amarelo);color:var(--tinta);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;z-index:1}
+.sab .tag{position:absolute;top:12px;left:12px;background:var(--amarelo);color:var(--tinta);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;z-index:1}
 .excl{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:12px}
 .excl .sab{flex:0 0 calc((100% - 42px)/4);min-height:230px}
 .garantia{display:flex;width:max-content;max-width:100%;margin:30px auto 0;padding:8px 16px;border-radius:999px;background:#f3dfc0;color:#5a4330;font-size:12.5px;text-align:center}
@@ -688,7 +688,8 @@ main>section.benef{padding-block:56px 72px}
 .rodape2 .contatos{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--suave);min-width:0}
 .rodape2 .contatos a{color:#fff;text-decoration:none}
 .rodape2 .contatos a:hover{text-decoration:underline}
-.rodape2 .legal{margin-top:28px;padding-top:16px;border-top:1px solid var(--borda);font-size:11.5px;color:#9c8a76;max-width:none}
+@media (max-width:899.98px),(pointer:coarse){.rodape2 .contatos{gap:0}.rodape2 .contatos a{display:flex;align-items:center;min-height:44px}}
+.rodape2 .legal{margin-top:28px;padding-top:16px;border-top:1px solid var(--borda);font-size:12px;color:#9c8a76;max-width:none}
 @media (max-width:899.98px){.qgrid,.lgrid{grid-template-columns:repeat(2,1fr)}.zap .cx{flex-wrap:wrap}.zap .acoes{margin-left:0;flex-direction:row;flex-wrap:wrap}}
 @media (max-width:640px){.qgrid,.lgrid{grid-template-columns:1fr}.zap img{height:56px}.zap .acoes{width:100%;flex-direction:column}}
 main>section.qual,main>section.zap,main>section.lojas2,main>section.avs{min-height:0!important;height:auto;padding-inline:0;overflow:visible;display:block}
@@ -740,6 +741,14 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
   .nav-lado a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 }
 @media (min-width:900px) and (hover:hover) and (pointer:fine){.topo{display:none}}
+/* rótulos de seção: pílula amarela nos fundos escuros, texto vermelho nos claros, pílula escura na faixa amarela; todos com 12 px */
+.ab-eyebrow,.qcard .kicker,.benef .tagamarela{display:inline-block;align-self:flex-start;width:auto;max-width:100%;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:var(--amarelo)!important;color:var(--tinta)!important;font-size:12px!important;font-weight:800;letter-spacing:.08em;line-height:1.3;text-transform:uppercase}
+.sabores .kicker,.qbox .kicker,.lojas2 .kicker,#lojas .kicker{font-size:12px!important;font-weight:800;letter-spacing:.1em;color:var(--vermelho)!important;background:none}
+@media (max-width:420px){.ab-eyebrow{letter-spacing:.03em;padding:5px 10px}}
+@media (max-width:380px){.ab-eyebrow{letter-spacing:0;padding:5px 9px}}
+#horario .kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--fundo);color:var(--amarelo)!important;font-size:12px!important;font-weight:800;letter-spacing:.08em}
+/* selos de zona das lojas com 12 px em todas as telas */
+.lj .lj-st,.lj-st,.lp-card .lj-st{font-size:12px!important;padding:5px 12px!important}
 /* sem botão flutuante do WhatsApp em nenhuma tela (pedido do Pedro, 16/12) */
 .zap-fixo{display:none!important}
 @media (prefers-reduced-motion:reduce){.nav-lado a{transition:opacity .01s!important;transform:none!important}}
