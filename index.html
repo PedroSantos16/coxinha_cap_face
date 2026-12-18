@@ -1305,6 +1305,9 @@ main>section.abertura{padding-top:0!important;gap:14px}
     var ljx=orig&&orig.closest&&orig.closest('.lj');lojaNm=ljx?ljx.querySelector('h3').textContent:'';
     dest=mapa?'mapa':card?(/\/\/balcao\./.test(u)?'balcao':'delivery'):tel?'telefone':'whatsapp';
     ev('aviso_aberto',{destino:dest,loja:lojaNm});
+    // no celular abre direto, sem aviso (18/12, pedido do Pedro): cardápio, WhatsApp, ligação e mapa. O clique é um toque,
+    // então a aba nova não é bloqueada. No computador fica o aviso.
+    if(celular){ev('aviso_confirmado',{destino:dest,loja:lojaNm,modo:'direto'});if(tel){location.href=u;return}if(emQuadro){sai(u);return}var w=null;try{w=window.open(u,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}}else location.href=u;return}
     ic.innerHTML=mapa?ICM:card?ICC:tel?ICT:ICZ;
     if(mapa||card){var lj=orig&&orig.closest&&orig.closest('.lj'),nm=lj?lj.querySelector('h3').textContent:'',bn=nm?' <b>'+nm.replace(/</g,'&lt;')+'</b>':'',balc=/\/\/balcao\./.test(u);
       kk.textContent=nm?'Loja '+nm:(mapa?'Como chegar':'Cardápio');
@@ -1688,6 +1691,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
   var ops=pop.querySelector('.zo-ops'),conta=document.getElementById('zo-conta'),tt=document.getElementById('zo-t'),d=document.getElementById('zo-d'),bar=document.getElementById('zo-bar'),barw=document.getElementById('zo-barw'),
       ab=document.getElementById('zo-abrir'),vt=document.getElementById('zo-voltar'),url='',op='',fim=0,t=null,raf=0;
   var emQuadro=false;try{emQuadro=window.top!==window}catch(x){emQuadro=true}
+  var ua=navigator.userAgent||'',celular=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&matchMedia('(pointer:coarse) and (hover:none)').matches);
   // dentro de uma moldura (espelho), a página de fora abre qualquer link com href na hora: as opções ficam sem href e só a contagem abre o WhatsApp
   if(emQuadro)[].forEach.call(pop.querySelectorAll('.zo-op[href]'),function(o){o.setAttribute('data-href',o.getAttribute('href'));o.removeAttribute('href');o.setAttribute('role','link');o.tabIndex=0;o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}})});
   function para(){clearInterval(t);cancelAnimationFrame(raf);t=null}
@@ -1706,6 +1710,8 @@ main>section.abertura{padding-top:0!important;gap:14px}
     ab.focus({preventScroll:true})}
   function conta10(o){url=o.getAttribute('href')||o.getAttribute('data-href');op=o.getAttribute('data-opcao');
     ev('whatsapp_opcao',{opcao:op});ev('aviso_aberto',{destino:'whatsapp',opcao:op});
+    // no celular abre direto, sem contagem (18/12, pedido do Pedro); o toque na opção permite a aba nova
+    if(celular){ev('aviso_confirmado',{destino:'whatsapp',opcao:op,modo:'direto'});if(emQuadro){var l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.setAttribute('data-sai','1');document.body.appendChild(l);l.click();l.remove()}else{var w=null;try{w=window.open(url,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}}else location.href=url}fecha();opcoes();return}
     ops.hidden=true;conta.hidden=false;barw.hidden=false;
     tt.textContent='Estamos preparando a sua mensagem';
     d.hidden=true;ab.classList.add('zo-esconde');
