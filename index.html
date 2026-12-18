@@ -781,6 +781,8 @@ main>section.qual{padding-block:64px 72px}main>section.zap{padding-block:58px 44
 .za-box .za-btns button{padding:0 14px;white-space:nowrap}
 .za-box #za-abrir{animation:zo-surge .5s ease both}
 .za-box #za-abrir.zo-esconde{display:none}
+/* sem o botão "Abrir agora" (18/12, pedido do Pedro): o aviso só mostra a barra e o Cancelar */
+#za-abrir,#zo-abrir{display:none!important}
 @media (prefers-reduced-motion:reduce){.za-box #za-abrir{animation:none}}
 .sab[data-sabor]{cursor:pointer}
 .sab[data-sabor]:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
@@ -1293,12 +1295,12 @@ main>section.abertura{padding-top:0!important;gap:14px}
   function ir(e){var u=url,modo=e&&e.type?'botao':'tempo';parar();ev('aviso_confirmado',{destino:dest,loja:lojaNm,modo:modo});if(tel){box.hidden=true;location.href=u;return}if(emQuadro){sai(u);if(modo==='botao'){box.hidden=true;return}
       var saiu=false,mk=function(){saiu=true};window.addEventListener('blur',mk);document.addEventListener('visibilitychange',mk);
       setTimeout(function(){window.removeEventListener('blur',mk);document.removeEventListener('visibilitychange',mk);if(saiu){box.hidden=true;return}
-        ev('aviso_bloqueado',{destino:dest,loja:lojaNm});abrir.classList.remove('zo-esconde');abrir.focus()},1200);return}
+        ev('aviso_bloqueado',{destino:dest,loja:lojaNm});box.hidden=true},1200);return}
     var w=null;try{w=window.open(u,'_blank')}catch(e){}
     if(w){try{w.opener=null}catch(e){}box.hidden=true;return}
     ev('aviso_bloqueado',{destino:dest,loja:lojaNm});
-    // o navegador bloqueou a aba nova (abertura automática sem toque): o aviso fica e pede o toque, sem trocar esta página
-    abrir.classList.remove('zo-esconde');abrir.focus()}
+    // o navegador bloqueou a aba nova (abertura automática sem toque): sem o botão, abre na mesma aba
+    box.hidden=true;location.href=u}
   function anima(){var r=Math.max(0,(fim-Date.now())/500);bar.style.transform='scaleX('+(1-r)+')';if(r>0)raf=requestAnimationFrame(anima)}
   function abre(u,orig){url=u;volta=orig;tel=/^tel:/i.test(u);mapa=/google\.com\/maps/.test(u);card=/cardapioweb\.com\//.test(u);parar();
     var num=fmt(u.replace(/^tel:/i,'').replace(/\D/g,''));
@@ -1703,11 +1705,11 @@ main>section.abertura{padding-top:0!important;gap:14px}
       // sem toque, a moldura pode não abrir a aba: se a página não perder o foco em 1,2 s, pede o toque
       var saiu=false,mk=function(){saiu=true};window.addEventListener('blur',mk);document.addEventListener('visibilitychange',mk);
       setTimeout(function(){window.removeEventListener('blur',mk);document.removeEventListener('visibilitychange',mk);if(saiu){fecha();opcoes();return}
-        ev('aviso_bloqueado',{destino:'whatsapp',opcao:op});ab.focus({preventScroll:true})},1200);return}
+        ev('aviso_bloqueado',{destino:'whatsapp',opcao:op});fecha();opcoes()},1200);return}
     var w=null;try{w=window.open(url,'_blank')}catch(x){}
     if(w){try{w.opener=null}catch(x){}fecha();opcoes();return}
     ev('aviso_bloqueado',{destino:'whatsapp',opcao:op});
-    ab.focus({preventScroll:true})}
+    fecha();opcoes();location.href=url}
   function conta10(o){url=o.getAttribute('href')||o.getAttribute('data-href');op=o.getAttribute('data-opcao');
     ev('whatsapp_opcao',{opcao:op});ev('aviso_aberto',{destino:'whatsapp',opcao:op});
     // no celular abre direto, sem contagem (18/12, pedido do Pedro); o toque na opção permite a aba nova
