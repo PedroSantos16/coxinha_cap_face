@@ -1271,7 +1271,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
 
 
 
-<div class="zap-aviso" id="zap-aviso" hidden role="dialog" aria-modal="true" aria-labelledby="za-t" aria-describedby="za-d"><div class="za-box"><p class="kicker" id="za-k">Central de atendimento</p><i id="za-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></i><h2 id="za-t">Vamos abrir o WhatsApp</h2><p id="za-d">Você será levado para a conversa com a nossa central de atendimento em <b><span id="za-n">5</span> segundos</b>.</p><div class="za-bar" id="za-barw" aria-hidden="true"><span id="za-bar"></span></div><div class="za-btns"><button type="button" class="btn-amarelo" id="za-abrir">Abrir agora</button><button type="button" class="btn-contorno" id="za-cancelar">Cancelar</button></div></div></div>
+<div class="zap-aviso" id="zap-aviso" hidden role="dialog" aria-modal="true" aria-labelledby="za-t" aria-describedby="za-d"><div class="za-box"><p class="kicker" id="za-k">Central de atendimento</p><i id="za-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></i><h2 id="za-t">Vamos abrir o WhatsApp</h2><p id="za-d">Você será levado para a conversa com a nossa central de atendimento em <b><span id="za-n">1</span> segundo</b>.</p><div class="za-bar" id="za-barw" aria-hidden="true"><span id="za-bar"></span></div><div class="za-btns"><button type="button" class="btn-amarelo" id="za-abrir">Abrir agora</button><button type="button" class="btn-contorno" id="za-cancelar">Cancelar</button></div></div></div>
 <script>
 (function(){
   var box=document.getElementById('zap-aviso'),n=document.getElementById('za-n'),bar=document.getElementById('za-bar'),abrir=document.getElementById('za-abrir'),cancelar=document.getElementById('za-cancelar');
@@ -1299,14 +1299,14 @@ main>section.abertura{padding-top:0!important;gap:14px}
     ev('aviso_bloqueado',{destino:dest,loja:lojaNm});
     // o navegador bloqueou a aba nova (abertura automática sem toque): o aviso fica e pede o toque, sem trocar esta página
     abrir.classList.remove('zo-esconde');abrir.focus()}
-  function anima(){var r=Math.max(0,(fim-Date.now())/5000);bar.style.transform='scaleX('+(1-r)+')';if(r>0)raf=requestAnimationFrame(anima)}
+  function anima(){var r=Math.max(0,(fim-Date.now())/500);bar.style.transform='scaleX('+(1-r)+')';if(r>0)raf=requestAnimationFrame(anima)}
   function abre(u,orig){url=u;volta=orig;tel=/^tel:/i.test(u);mapa=/google\.com\/maps/.test(u);card=/cardapioweb\.com\//.test(u);parar();
     var num=fmt(u.replace(/^tel:/i,'').replace(/\D/g,''));
     var ljx=orig&&orig.closest&&orig.closest('.lj');lojaNm=ljx?ljx.querySelector('h3').textContent:'';
     dest=mapa?'mapa':card?(/\/\/balcao\./.test(u)?'balcao':'delivery'):tel?'telefone':'whatsapp';
     ev('aviso_aberto',{destino:dest,loja:lojaNm});
     // no celular abre direto, sem aviso (18/12, pedido do Pedro): cardápio, WhatsApp, ligação e mapa. O clique é um toque,
-    // então a aba nova não é bloqueada. No computador fica o aviso.
+    // então a aba nova não é bloqueada. No computador fica o aviso de 0,5 s.
     if(celular){ev('aviso_confirmado',{destino:dest,loja:lojaNm,modo:'direto'});if(tel){location.href=u;return}if(emQuadro){sai(u);return}var w=null;try{w=window.open(u,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}}else location.href=u;return}
     ic.innerHTML=mapa?ICM:card?ICC:tel?ICT:ICZ;
     if(mapa||card){var lj=orig&&orig.closest&&orig.closest('.lj'),nm=lj?lj.querySelector('h3').textContent:'',bn=nm?' <b>'+nm.replace(/</g,'&lt;')+'</b>':'',balc=/\/\/balcao\./.test(u);
@@ -1317,10 +1317,10 @@ main>section.abertura{padding-top:0!important;gap:14px}
     if(tel&&!celular){desc.hidden=false;abrir.classList.remove('zo-esconde');tit.textContent='Ligue para a nossa central';desc.innerHTML='Fale com a nossa central de atendimento pelo número <b class="za-num">'+num+'</b>';barw.hidden=true;abrir.hidden=true;cancelar.textContent='Fechar';box.hidden=false;cancelar.focus();return}
     tit.textContent=tel?'Estamos preparando a sua ligação':'Estamos preparando a sua mensagem';
     conta(tel?'Ligar agora':'Abrir agora')}
-  // contagem de 5 s: só o título e a barra; o botão de abrir aparece no fim
+  // contagem de 0,5 s no computador (era 5 s; 18/12, pedido do Pedro): só o título e a barra; o botão de abrir aparece no fim
   function conta(rot){desc.hidden=true;barw.hidden=false;abrir.hidden=false;abrir.textContent=rot||'Abrir agora';abrir.classList.add('zo-esconde');cancelar.textContent='Cancelar';
-    fim=Date.now()+5000;box.hidden=false;cancelar.focus();anima();
-    t=setInterval(function(){if(Date.now()>=fim){abrir.classList.remove('zo-esconde');ir()}},250)}
+    fim=Date.now()+500;box.hidden=false;cancelar.focus();anima();
+    t=setInterval(function(){if(Date.now()>=fim){abrir.classList.remove('zo-esconde');ir()}},100)}
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest(ALVO+',a[data-href]');
     if(!a||a.hasAttribute('data-sai')||e.ctrlKey||e.metaKey||e.shiftKey||e.button>0) return;
@@ -1696,7 +1696,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
   if(emQuadro)[].forEach.call(pop.querySelectorAll('.zo-op[href]'),function(o){o.setAttribute('data-href',o.getAttribute('href'));o.removeAttribute('href');o.setAttribute('role','link');o.tabIndex=0;o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}})});
   function para(){clearInterval(t);cancelAnimationFrame(raf);t=null}
   function opcoes(){para();conta.hidden=true;ops.hidden=false;tt.textContent='Como podemos ajudar?'}
-  function anima(){var r=Math.max(0,(fim-Date.now())/5000);bar.style.transform='scaleX('+(1-r)+')';if(r>0)raf=requestAnimationFrame(anima)}
+  function anima(){var r=Math.max(0,(fim-Date.now())/500);bar.style.transform='scaleX('+(1-r)+')';if(r>0)raf=requestAnimationFrame(anima)}
   function ir(e){var modo=e&&e.type?'botao':'tempo';para();ev('aviso_confirmado',{destino:'whatsapp',opcao:op,modo:modo});
     if(emQuadro){var l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.setAttribute('data-sai','1');document.body.appendChild(l);l.click();l.remove();
       if(modo==='botao'){fecha();opcoes();return}
@@ -1715,8 +1715,8 @@ main>section.abertura{padding-top:0!important;gap:14px}
     ops.hidden=true;conta.hidden=false;barw.hidden=false;
     tt.textContent='Estamos preparando a sua mensagem';
     d.hidden=true;ab.classList.add('zo-esconde');
-    fim=Date.now()+5000;vt.focus({preventScroll:true});anima();
-    t=setInterval(function(){if(Date.now()>=fim){ab.classList.remove('zo-esconde');ir()}},250)}
+    fim=Date.now()+500;vt.focus({preventScroll:true});anima();
+    t=setInterval(function(){if(Date.now()>=fim){ab.classList.remove('zo-esconde');ir()}},100)}
   [].forEach.call(pop.querySelectorAll('.zo-op'),function(o){o.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();conta10(o)})});
   ab.addEventListener('click',ir);
   vt.addEventListener('click',function(){if(t)ev('aviso_cancelado',{destino:'whatsapp',opcao:op,modo:'voltar',segundos_restantes:Math.max(0,Math.ceil((fim-Date.now())/1000))});opcoes()});
