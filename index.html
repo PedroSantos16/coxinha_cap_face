@@ -1717,5 +1717,22 @@ main>section.abertura{padding-top:0!important;gap:14px}
   var fechaBase=fecha;fecha=function(){if(t)ev('aviso_cancelado',{destino:'whatsapp',opcao:op,modo:'fechar',segundos_restantes:Math.max(0,Math.ceil((fim-Date.now())/1000))});para();fechaBase();opcoes()};
 })();
 </script>
+<script>
+/* Origem vinda de um link que conta cliques (coxinhadahora.com.br/ir/<código> -> /?s=<código>): os links para o
+   Cardápio Web passam a levar esse código no lugar de "site", para o pedido ficar com a origem certa. Vale na sessão. */
+(function(){
+  var c = null;
+  try { c = new URLSearchParams(location.search).get('s'); } catch (e) {}
+  c = c ? String(c).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60) : '';
+  try { if (c) sessionStorage.setItem('cdh_origem', c); else c = sessionStorage.getItem('cdh_origem') || ''; } catch (e) {}
+  if (!c || c === 'site') return;
+  var trocar = function(){
+    document.querySelectorAll('a[href*="cardapioweb.com/"]').forEach(function(a){
+      try { var u = new URL(a.href); if (u.searchParams.get('s') === 'site') { u.searchParams.set('s', c); a.href = u.toString(); } } catch (e) {}
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trocar); else trocar();
+})();
+</script>
 </body>
 </html>
