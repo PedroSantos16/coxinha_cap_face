@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /ir/
 
 Sitemap: https://coxinhadahora.com.br/sitemap.xml
