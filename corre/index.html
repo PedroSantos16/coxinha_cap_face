@@ -26,10 +26,11 @@ body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-ev
 body::before{inset:-60px;background:url(../img/corre-640.webp) center/cover no-repeat;filter:blur(30px) saturate(1.15);transform:scaleX(-1)}
 body::after{background:rgba(253,229,13,.8)}
 @media (min-width:600px){body::after{background:rgba(11,5,4,.35)}.c{margin:32px auto;background:var(--am);border-radius:26px;box-shadow:0 18px 50px rgba(11,5,4,.45)}}
-.c{max-width:520px;margin:0 auto;padding:22px 18px 36px}
-.logo{display:block;width:150px;height:auto;margin:0 auto 14px}
+.c{max-width:520px;margin:0 auto;padding:16px 18px 30px}
+.logo{display:block;width:124px;height:auto;margin:0 auto 10px}
 .foto{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 28px rgba(11,5,4,.25)}
-h1{font:400 clamp(34px,9vw,46px)/1.05 Anton,Impact,sans-serif;margin:20px 0 12px;padding:16px 18px;background:#fff;border-radius:18px;box-shadow:0 4px 0 var(--pt);text-align:center;color:var(--vm);text-wrap:balance}
+@media (max-width:599px){.foto{aspect-ratio:16/10;object-fit:cover;object-position:50% 75%}.logo{width:104px;margin-bottom:8px}}
+h1{font:400 clamp(34px,9vw,46px)/1.05 Anton,Impact,sans-serif;margin:16px 0 10px;padding:16px 18px;background:#fff;border-radius:18px;box-shadow:0 4px 0 var(--pt);text-align:center;color:var(--vm);text-wrap:balance}
 h1 span{display:block;color:var(--pt)}
 h1 .t{color:var(--vm)}
 h1{display:flex;align-items:center;justify-content:center;gap:.55em}
@@ -37,8 +38,12 @@ h1 em{flex:none;position:relative;font-style:normal;color:var(--am);font-size:2.
 h1 em::before{content:"";position:absolute;left:50%;top:50%;width:1.4em;height:1.4em;margin:-.7em 0 0 -.7em;z-index:-1;border-radius:50%;background:repeating-conic-gradient(var(--vm) 0 9deg,transparent 9deg 30deg);-webkit-mask:radial-gradient(circle,transparent 36%,#000 38%,#000 66%,transparent 68%);mask:radial-gradient(circle,transparent 36%,#000 38%,#000 66%,transparent 68%);opacity:0;transform:scale(.4);animation:corre-raio .8s ease-out .45s backwards}
 @keyframes corre-pulo{0%{opacity:0;transform:rotate(-20deg) scale(.2)}60%{opacity:1;transform:rotate(17deg) scale(1.15)}80%{transform:rotate(9deg) scale(.96)}100%{opacity:1;transform:rotate(12deg) scale(1)}}
 @keyframes corre-raio{0%{opacity:0;transform:scale(.4)}35%{opacity:.75}100%{opacity:0;transform:scale(1.35) rotate(30deg)}}
-.sub{margin:0 0 16px;text-align:center;font-size:18px;font-weight:700;line-height:1.35;color:var(--pt)}
-.combo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.sub{margin:0 0 18px;text-align:center;font-size:15.5px;font-weight:700;line-height:1.35;color:var(--pt)}
+.oferta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:10px 12px 10px 18px;background:var(--pt);color:var(--br);border-radius:16px}
+.oferta span{font:400 clamp(17px,5.2vw,23px)/1.1 Anton,Impact,sans-serif;white-space:nowrap}.oferta small{font:inherit;color:var(--am)}
+.oferta b{flex:none;font:400 34px/1 Anton,Impact,sans-serif;color:var(--pt);background:var(--am);border-radius:12px;padding:6px 12px 8px;transform:rotate(-3deg)}
+.h2b{margin-top:26px}
+.combo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:0;list-style:none}
 .combo li{background:var(--pt);color:var(--br);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.3}
 .combo b{display:block;font:400 26px/1.1 Anton,Impact,sans-serif;color:var(--br)}
 h2{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0 0 10px;text-align:center}
@@ -48,7 +53,7 @@ h2{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0 0 10px;text-align:center}
 .links strong{display:block;font:400 22px/1.15 Anton,Impact,sans-serif;letter-spacing:.01em}
 .links small{display:block;font-size:12.5px;line-height:1.35;opacity:.92}
 .links i{flex:none;font-style:normal;font-weight:700;font-size:14px;background:var(--am);color:var(--pt);border-radius:10px;padding:8px 12px}
-.extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
 .extra a{display:block;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--pt);color:var(--pt);font-weight:700;text-decoration:none;font-size:14px}
 .extra a:hover{background:var(--pt);color:var(--am)}
 .como{margin:24px 0 0}
@@ -56,19 +61,14 @@ details{border-top:2px solid var(--pt)}details:last-of-type{border-bottom:2px so
 summary{cursor:pointer;font-weight:700;padding:12px 30px 12px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:6px;font-size:24px}details[open] summary::after{content:"–"}
 details p,details ol{margin:0 0 14px;font-size:14.5px}details ol{padding-left:20px}
-footer{margin-top:22px;text-align:center;font-size:12.5px}footer a{color:var(--pt)}
+footer{margin-top:22px;text-align:center;font-size:12.5px}footer a{color:var(--pt);display:inline-block;padding:12px 4px}
 </style></head><body>
 <main class="c">
-  <a href="https://coxinhadahora.com.br/" aria-label="Coxinha da Hora, site"><img class="logo" src="../img/logo-420.webp" srcset="../img/logo-210.webp 210w, ../img/logo-420.webp 420w" sizes="150px" width="420" height="246" alt="Coxinha da Hora"></a>
+  <a href="https://coxinhadahora.com.br/" aria-label="Coxinha da Hora, site"><img class="logo" src="../img/logo-420.webp" srcset="../img/logo-210.webp 210w, ../img/logo-420.webp 420w" sizes="124px" width="420" height="246" alt="Coxinha da Hora"></a>
   <img class="foto" src="../img/corre-640.webp" srcset="../img/corre-640.webp 640w, ../img/corre-1100.webp 1100w" sizes="(max-width:560px) 100vw, 520px" width="1600" height="1190" fetchpriority="high" alt="Motoboy, motorista de carro e caminhoneiro fazendo sinal de positivo, com coxinhas e churros à frente">
   <h1><span class="t">A gente apoia <span>quem tá no corre</span></span><em aria-hidden="true">!</em></h1>
-  <p class="sub">Combo para motorista de app e entregador.</p>
-  <ul class="combo" aria-label="O combo">
-    <li><b>10 salgados</b>coxinha ou bolinha de queijo</li>
-    <li><b>3 churros</b>para fechar com um doce</li>
-    <li><b>R$ 9,90</b>pelo combo completo</li>
-    <li><b>Até as 15h</b>a partir da hora em que a loja abre</li>
-  </ul>
+  <p class="oferta"><span>10 salgados <small>+</small> 3 churros</span><b>R$ 9,90</b></p>
+  <p class="sub">Para motorista de app e entregador: é só mostrar o app ativo na loja. Vale até as 15h.</p>
   <h2>Escolha a loja e peça</h2>
   <ul class="links">
     <li><a data-id="corre-cursino" href="https://app.cardapioweb.com/coxinha_da_hora_cursino?s=motocs&amp;id=5899375#produto"><span><strong>Cursino</strong><small>Av. do Cursino, 3892, Vila Moraes</small></span><i>Pedir</i></a></li>
@@ -77,12 +77,19 @@ footer{margin-top:22px;text-align:center;font-size:12.5px}footer a{color:var(--p
     <li><a data-id="corre-vila-prudente" href="https://app.cardapioweb.com/coxinha_da_hora_vila_prudente?s=motovp&amp;id=5899377#produto"><span><strong>Vila Prudente</strong><small>R. Monsenhor Pio Ragazinskas, 129</small></span><i>Pedir</i></a></li>
     <li><a data-id="corre-belenzinho" href="https://app.cardapioweb.com/belenzinho_lojazonaleste?s=motobl&amp;id=5899378#produto"><span><strong>Belenzinho</strong><small>Rua T. Barbosa, 303, Belenzinho</small></span><i>Pedir</i></a></li>
   </ul>
+  <h2 class="h2b">Detalhes do combo</h2>
+  <ul class="combo" aria-label="O combo">
+    <li><b>10 salgados</b>coxinha ou bolinha de queijo</li>
+    <li><b>3 churros</b>para fechar com um doce</li>
+    <li><b>Extras</b>salgados a mais pela metade do preço</li>
+    <li><b>Até as 15h</b>a partir da hora em que a loja abre</li>
+  </ul>
   <div class="extra">
     <a data-id="corre-whatsapp" href="https://wa.me/5511977253840" target="_blank" rel="noopener">WhatsApp</a>
     <a data-id="corre-instagram" href="https://www.instagram.com/coxinhadahora/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <section class="como" aria-label="Dúvidas">
-    <details><summary>Como eu peço?</summary><ol><li>Toque na sua loja acima: o combo já abre no cardápio.</li><li>Escolha os salgados e feche o pedido.</li><li>Na retirada, mostre seu app ativo, pague e retire.</li></ol></details>
+    <details><summary>Como eu peço?</summary><ol><li>Toque na sua loja: o combo já abre no cardápio.</li><li>Escolha os salgados e feche o pedido.</li><li>Na retirada, mostre seu app ativo, pague e retire.</li></ol></details>
     <details><summary>O que vem no combo?</summary><p>10 salgados e 3 churros. Dá para pedir 10 coxinhas, 10 bolinhas de queijo ou 5 de cada.</p></details>
     <details><summary>Quem pode pedir?</summary><p>Quem trabalha com aplicativo de transporte ou de entrega: moto, carro ou caminhão. É só mostrar o app ativo.</p></details>
     <details><summary>Até que horas vale?</summary><p>Até as 15h, a partir da hora em que a loja abre.</p></details>
