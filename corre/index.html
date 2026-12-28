@@ -26,9 +26,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid #275188;outline-offset:3
 .foto{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 28px rgba(11,5,4,.25)}
 h1{font:400 clamp(34px,9vw,46px)/1.05 Anton,Impact,sans-serif;margin:20px 0 12px;padding:16px 18px;background:#fff;border-radius:18px;box-shadow:0 4px 0 var(--pt);text-align:center;color:var(--vm);text-wrap:balance}
 h1 span{display:block;color:var(--pt)}
+h1 .t{color:var(--vm)}
 h1{display:flex;align-items:center;justify-content:center;gap:.55em}
-h1 em{flex:none;font-style:normal;color:var(--am);font-size:2.5em;line-height:.8;-webkit-text-stroke:.045em var(--vm);paint-order:stroke fill;text-shadow:.06em .06em 0 var(--pt);animation:corre-ex .7s cubic-bezier(.2,.8,.3,1) .2s both}
-@keyframes corre-ex{from{opacity:0;transform:translateX(-.25em)}to{opacity:1;transform:none}}
+h1 em{flex:none;position:relative;font-style:normal;color:var(--am);font-size:2.5em;line-height:.8;-webkit-text-stroke:.045em var(--vm);paint-order:stroke fill;text-shadow:.03em .03em 0 var(--vm),.06em .06em 0 var(--pt),.09em .09em 0 var(--pt);transform:rotate(12deg);animation:corre-pulo .9s cubic-bezier(.3,1.5,.5,1) .25s both}
+h1 em::before{content:"";position:absolute;left:50%;top:50%;width:1.4em;height:1.4em;margin:-.7em 0 0 -.7em;z-index:-1;border-radius:50%;background:repeating-conic-gradient(var(--vm) 0 9deg,transparent 9deg 30deg);-webkit-mask:radial-gradient(circle,transparent 36%,#000 38%,#000 66%,transparent 68%);mask:radial-gradient(circle,transparent 36%,#000 38%,#000 66%,transparent 68%);opacity:0;animation:corre-raio .8s ease-out .45s both}
+@keyframes corre-pulo{0%{opacity:0;transform:rotate(-20deg) scale(.2)}60%{opacity:1;transform:rotate(17deg) scale(1.15)}80%{transform:rotate(9deg) scale(.96)}100%{opacity:1;transform:rotate(12deg) scale(1)}}
+@keyframes corre-raio{0%{opacity:0;transform:scale(.4)}35%{opacity:.75}100%{opacity:0;transform:scale(1.35) rotate(30deg)}}
 .sub{margin:0 0 16px;text-align:center;font-size:15px}
 .combo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .combo li{background:var(--pt);color:var(--br);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.3}
