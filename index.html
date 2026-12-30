@@ -1075,6 +1075,29 @@ main>section.abertura{padding-top:0!important;gap:14px}
 @media (prefers-reduced-motion:reduce){.zo-conta #zo-abrir{animation:none}}
 .zo-conta .btn-contorno{color:var(--tinta);border:1.5px solid var(--tinta);background:#fff}
 .zo-conta .za-btns button:focus-visible{outline:3px solid var(--fundo)}
+
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format('woff2')}
+.ab-corre{display:flex;width:fit-content;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;padding:10px 14px;min-height:44px;color:var(--amarelo);font-size:14.5px;font-weight:700;text-decoration:none;border-radius:12px}
+.ab-corre svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab-corre u{text-underline-offset:3px}
+.ab-corre:hover{color:#fff}
+.ab-corre:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#corre-dlg{border:0;padding:0;background:transparent;max-width:min(420px,calc(100vw - 28px));width:100%;color:#0B0504}
+#corre-dlg::backdrop{background:rgba(11,5,4,.72)}
+.corre-cx{position:relative;background:#FDE50D;border-radius:18px;padding:22px 20px 20px;box-shadow:0 4px 0 #0B0504;font-family:Inter,Arial,sans-serif}
+.corre-cx h2{font:400 34px/1.02 Anton,Impact,sans-serif;color:#B3110F;margin:0 34px 6px 0}
+.corre-cx h2 span{color:#0B0504}
+.corre-cx p{margin:0 0 14px;font-size:15px;font-weight:600;line-height:1.4}
+.corre-cx label{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.corre-cx input{width:100%;height:56px;border:2.5px solid #0B0504;border-radius:12px;background:#fff;color:#0B0504;font:400 30px/1 Anton,Impact,sans-serif;letter-spacing:.18em;text-align:center;text-transform:uppercase}
+.corre-cx input:focus{outline:3px solid #B3110F;outline-offset:2px}
+.corre-cx button[type=submit]{width:100%;margin-top:12px;height:54px;border:0;border-radius:12px;background:#B3110F;color:#fff;font:800 17px/1 Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0B0504}
+.corre-cx button[type=submit]:active{transform:translateY(3px);box-shadow:0 1px 0 #0B0504}
+.corre-cx button[type=submit][disabled]{opacity:.7;cursor:wait}
+.corre-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#0B0504;font-size:28px;line-height:1;cursor:pointer}
+.corre-x:focus-visible,.corre-cx button[type=submit]:focus-visible{outline:3px solid #275188;outline-offset:2px}
+.corre-erro{min-height:22px;margin:10px 0 0;font-size:14px;font-weight:700;color:#8a0c0a}
+.corre-cx small{display:block;margin-top:10px;font-size:12.5px;color:#3d2a1b}
 </style>
 </head>
 <body>
@@ -1108,6 +1131,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
         <a class="ab-card" data-id="whatsapp" href="#whatsapp" data-zap-opcoes aria-haspopup="dialog"><i class="i-zap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></i><b>WhatsApp</b><span class="ab-sub" aria-hidden="true">Fale conosco</span><small>Fale com a nossa central e faça seu pedido.</small></a>
         <a class="ab-card" data-id="telefone" href="tel:08008007805"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg></i><b>Telefone</b><span class="ab-sub" aria-hidden="true">0800 800 7805</span><small>Prefere ligar? Ligue para:<br><span class="tel-num">0800 800 7805</span></small></a>
       </div>
+      <a class="ab-corre" href="#corre" data-corre data-id="corre-abertura" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0v1H3z"/><path d="M12 6v4"/><path d="M3 16h7l2 3h8"/><path d="M14 11h6.5"/></svg><span>Tá no corre? <u>Tenho um cupom</u></span></a>
     </div>
   </section>
 
@@ -1261,6 +1285,7 @@ main>section.abertura{padding-top:0!important;gap:14px}
           <a data-id="whatsapp" href="#whatsapp" data-zap-opcoes aria-haspopup="dialog"><i class="ct-ic ct-zap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></i>WhatsApp (11) 97725-3840</a>
           <a data-id="telefone" href="tel:08008007805"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg></i>Telefone 0800 800 7805</a>
           <a data-id="instagram" href="https://www.instagram.com/coxinhadahora" target="_blank" rel="noopener"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg></i>Instagram @coxinhadahora</a>
+          <a href="#corre" data-corre data-id="corre-rodape" aria-haspopup="dialog"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15a9 9 0 0 1 18 0v1H3z"/><path d="M12 6v4"/><path d="M3 16h7l2 3h8"/><path d="M14 11h6.5"/></svg></i>Tá no corre? Cupom de motoboy</a>
           <a href="#lojas"><i class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>Nossas lojas</a>
         </div>
       </div>
@@ -1746,6 +1771,39 @@ main>section.abertura{padding-top:0!important;gap:14px}
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trocar); else trocar();
+})();
+</script>
+<dialog id="corre-dlg" aria-labelledby="corre-tit">
+  <form class="corre-cx" id="corre-form" method="post" action="/api/corre" novalidate>
+    <button type="button" class="corre-x" id="corre-x" aria-label="Fechar">&times;</button>
+    <h2 id="corre-tit">Tá no <span>corre?</span></h2>
+    <p>Digite o cupom que você recebeu na loja para liberar a Porção no Corre.</p>
+    <label for="corre-cupom">Cupom</label>
+    <input id="corre-cupom" name="cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+    <button type="submit" data-id="corre-enviar">Liberar meu combo</button>
+    <p class="corre-erro" id="corre-erro" role="alert"></p>
+    <small>Só para motorista de app e entregador. Na loja, mostre seu app ativo.</small>
+  </form>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('corre-dlg'),f=document.getElementById('corre-form'),c=document.getElementById('corre-cupom'),e=document.getElementById('corre-erro'),x=document.getElementById('corre-x');
+  if(!d||!f||typeof d.showModal!=='function') return;
+  function ev(n,p){if(window.cdhEvento)window.cdhEvento(n,p||{})}
+  function abrir(origem){e.textContent='';if(!d.open)d.showModal();setTimeout(function(){c.focus()},30);ev('corre_abrir',{origem:origem})}
+  document.addEventListener('click',function(t){var a=t.target.closest('[data-corre]');if(!a)return;t.preventDefault();abrir('menu')});
+  x.addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(t){if(t.target===d)d.close()});
+  f.addEventListener('submit',function(t){
+    t.preventDefault();var v=(c.value||'').trim();
+    if(!v){e.textContent='Digite o cupom.';c.focus();return}
+    var b=f.querySelector('button[type=submit]');b.disabled=true;e.textContent='';
+    fetch('/api/corre',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cupom:v}),credentials:'same-origin'})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(r){if(r.ok&&r.j.ok){ev('corre_liberado',{});location.href=r.j.ir||'/corre/';return}b.disabled=false;e.textContent='Cupom não confere. Confira com a loja e tente de novo.';ev('corre_erro',{});c.select()})
+      .catch(function(){b.disabled=false;e.textContent='Sem conexão agora. Tente de novo.'});
+  });
+  var q=location.search;if(/[?&]corre(=|&|$)/.test(q)||location.hash==='#corre'){abrir(/[?&]corre/.test(q)?'link':'hash')}
 })();
 </script>
 </body>
